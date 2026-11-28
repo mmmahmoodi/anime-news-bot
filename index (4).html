@@ -1,0 +1,1474 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#1b8a3f">
+<title>جعبه لایتنر ۵M</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<style>
+:root{
+  --green:#1b8a3f; --green-dark:#126329; --green-light:#e7f6ec; --green-mid:#c4e8d0;
+  --bg:#f4faf5; --card:#ffffff; --ink:#17281d; --ink2:#5a6e60; --line:#dfeae2;
+  --danger:#c62828; --danger-bg:#fdecea; --warn:#b26a00; --gold:#c9a227;
+  --radius:16px; --shadow:0 1px 3px rgba(20,60,35,.08),0 4px 14px rgba(20,60,35,.06);
+}
+[data-theme="dark"]{
+  --green:#3fbf6b; --green-dark:#2c8f4e; --green-light:#173223; --green-mid:#245436;
+  --bg:#0f1712; --card:#182420; --ink:#e6efe9; --ink2:#9db3a5; --line:#26362d;
+  --danger:#ef7b74; --danger-bg:#3a1f1d; --warn:#e0a24b; --gold:#d9b94a;
+  --shadow:0 1px 3px rgba(0,0,0,.35);
+}
+*{box-sizing:border-box; -webkit-tap-highlight-color:transparent}
+html,body{margin:0; padding:0}
+body{
+  background:var(--bg); color:var(--ink);
+  font-family:"Vazirmatn","Vazir","IRANSansX","IRANSans",Tahoma,"Segoe UI",sans-serif;
+  font-size:clamp(14px,2.6vw,16px); line-height:1.7;
+  min-height:100dvh; padding-bottom:calc(64px + env(safe-area-inset-bottom));
+}
+#app{max-width:560px; margin:0 auto; padding:0 14px; width:100%}
+h1{font-size:clamp(20px,5vw,26px); margin:.2em 0}
+h2{font-size:clamp(17px,4vw,20px); margin:.4em 0 .2em}
+.card{background:var(--card); border:1px solid var(--line); border-radius:var(--radius); box-shadow:var(--shadow); padding:16px; margin:12px 0}
+.row{display:flex; align-items:center; gap:10px}
+.row.between{justify-content:space-between}
+.row.wrap{flex-wrap:wrap}
+.grow{flex:1; min-width:0}
+.muted{color:var(--ink2); font-size:.85em}
+.tiny{font-size:.75em}
+.big{font-size:clamp(22px,6vw,30px); font-weight:800}
+.pill{display:inline-flex; align-items:center; gap:5px; background:var(--green-light); color:var(--green-dark); border-radius:999px; padding:3px 12px; font-size:.82em; font-weight:700; white-space:nowrap}
+[data-theme="dark"] .pill{color:#8fe0ae}
+.pill.warn{background:#fff3e0; color:var(--warn)}
+[data-theme="dark"] .pill.warn{background:#332412; color:var(--warn)}
+.btn{
+  display:inline-flex; align-items:center; justify-content:center; gap:8px;
+  background:var(--green); color:#fff; border:none; border-radius:14px;
+  padding:12px 18px; font:inherit; font-weight:700; cursor:pointer; width:100%;
+  transition:filter .15s, transform .05s;
+}
+.btn:active{transform:scale(.985)}
+.btn.sec{background:var(--green-light); color:var(--green-dark); border:1px solid var(--green-mid)}
+[data-theme="dark"] .btn.sec{color:#8fe0ae}
+.btn.danger{background:var(--danger-bg); color:var(--danger); border:1px solid transparent}
+.btn.ghost{background:transparent; color:var(--green-dark); border:1px solid var(--green-mid); width:auto; padding:8px 14px}
+[data-theme="dark"] .btn.ghost{color:#8fe0ae}
+.btn:disabled{opacity:.45; cursor:default}
+.btn.sm{width:auto; padding:7px 14px; font-size:.85em; border-radius:11px}
+.iconbtn{
+  background:var(--card); border:1px solid var(--line); color:var(--ink);
+  width:40px; height:40px; border-radius:12px; font-size:19px; cursor:pointer;
+  display:inline-flex; align-items:center; justify-content:center; flex:none;
+}
+.topbar{
+  position:sticky; top:0; z-index:30; background:var(--bg);
+  background:color-mix(in srgb, var(--bg) 88%, transparent);
+  backdrop-filter:blur(8px); margin:0 -14px; padding:10px 14px 6px;
+  display:flex; align-items:center; gap:10px;
+}
+.topbar h1{flex:1; min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap}
+.navbar{
+  position:fixed; bottom:0; left:0; right:0; z-index:40;
+  background:var(--card); border-top:1px solid var(--line);
+  display:flex; justify-content:center; padding:6px 8px calc(6px + env(safe-area-inset-bottom));
+}
+.navbar .inner{display:flex; width:100%; max-width:560px}
+.navbtn{
+  flex:1; display:flex; flex-direction:column; align-items:center; gap:2px;
+  background:none; border:none; color:var(--ink2); font:inherit; font-size:.72em;
+  padding:6px 2px; cursor:pointer; border-radius:12px;
+}
+.navbtn .ic{font-size:21px; line-height:1}
+.navbtn.on{color:var(--green); font-weight:700}
+[data-theme="dark"] .navbtn.on{color:#7fddA6}
+.prog{height:10px; background:var(--green-light); border-radius:999px; overflow:hidden}
+.prog > div{height:100%; background:var(--green); border-radius:999px; transition:width .4s}
+input[type=text],input[type=number],input[type=time],textarea,select{
+  width:100%; background:var(--bg); color:var(--ink); border:1.5px solid var(--line);
+  border-radius:12px; padding:10px 13px; font:inherit; outline:none;
+}
+input:focus,textarea:focus{border-color:var(--green)}
+label.field{display:block; margin:10px 0 2px; font-weight:600; font-size:.9em}
+.switch{position:relative; width:46px; height:26px; flex:none}
+.switch input{opacity:0; width:0; height:0}
+.switch .sl{
+  position:absolute; inset:0; background:var(--line); border-radius:999px; cursor:pointer; transition:.2s;
+}
+.switch .sl:before{
+  content:""; position:absolute; width:20px; height:20px; border-radius:50%;
+  background:#fff; top:3px; inset-inline-start:3px; transition:.2s; box-shadow:0 1px 3px rgba(0,0,0,.3);
+}
+.switch input:checked + .sl{background:var(--green)}
+.switch input:checked + .sl:before{transform:translateX(-20px)}
+.seg{display:flex; background:var(--bg); border:1.5px solid var(--line); border-radius:12px; padding:3px; gap:3px}
+.seg button{flex:1; border:none; background:none; color:var(--ink2); font:inherit; font-weight:600; padding:8px 6px; border-radius:9px; cursor:pointer}
+.seg button.on{background:var(--green); color:#fff}
+.list-item{
+  display:flex; align-items:center; gap:12px; background:var(--card);
+  border:1px solid var(--line); border-radius:14px; padding:12px 14px; margin:10px 0; cursor:pointer;
+}
+.list-item .t{font-weight:700}
+.word-row{
+  display:flex; align-items:center; gap:8px; border-bottom:1px solid var(--line);
+  padding:11px 2px;
+}
+.word-row:last-child{border-bottom:none}
+.word-row .en{font-weight:700; direction:ltr; text-align:end}
+.boxchip{background:var(--green-light); color:var(--green-dark); font-size:.72em; font-weight:800; border-radius:8px; padding:2px 8px; flex:none}
+[data-theme="dark"] .boxchip{color:#8fe0ae}
+.grid-ach{display:grid; grid-template-columns:repeat(auto-fill,minmax(140px,1fr)); gap:10px}
+.ach{
+  background:var(--card); border:1px solid var(--line); border-radius:16px; padding:14px 10px; text-align:center;
+}
+.ach.locked{opacity:.55; filter:grayscale(.9)}
+.ach .em{font-size:34px; line-height:1.2}
+.ach .tt{font-weight:800; margin-top:4px}
+.ach .ds{font-size:.74em; color:var(--ink2); margin-top:3px}
+.empty{text-align:center; color:var(--ink2); padding:34px 18px}
+.empty .em{font-size:44px}
+.overlay{
+  position:fixed; inset:0; z-index:60; background:rgba(10,25,16,.45);
+  display:flex; align-items:center; justify-content:center; padding:20px;
+}
+.sheet{
+  background:var(--card); border-radius:20px; padding:20px; width:100%; max-width:440px;
+  max-height:86dvh; overflow:auto; box-shadow:0 12px 40px rgba(0,0,0,.25);
+}
+#toast{
+  position:fixed; bottom:calc(76px + env(safe-area-inset-bottom)); left:50%; transform:translateX(-50%) translateY(20px);
+  background:var(--ink); color:var(--bg); border-radius:14px; padding:11px 18px; z-index:80;
+  font-weight:600; opacity:0; pointer-events:none; transition:.25s; max-width:86vw; text-align:center;
+}
+#toast.show{opacity:1; transform:translateX(-50%) translateY(0)}
+#cheer{
+  position:fixed; top:16%; left:50%; transform:translateX(-50%) scale(.8); z-index:70;
+  background:var(--green); color:#fff; border-radius:999px; padding:10px 22px; font-weight:800;
+  opacity:0; pointer-events:none; transition:.2s; white-space:nowrap; box-shadow:0 6px 20px rgba(27,138,63,.4);
+}
+#cheer.show{opacity:1; transform:translateX(-50%) scale(1)}
+#mastery{
+  position:fixed; inset:0; z-index:75; display:flex; align-items:center; justify-content:center;
+  background:rgba(15,45,25,.55); opacity:0; pointer-events:none; transition:.25s; text-align:center;
+}
+#mastery.show{opacity:1}
+#mastery .bx{background:var(--card); border-radius:22px; padding:28px 34px; transform:scale(.85); transition:.25s}
+#mastery.show .bx{transform:scale(1)}
+#mastery .em{font-size:46px}
+#splash{
+  position:fixed; inset:0; z-index:90; background:var(--green);
+  color:#fff; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:14px;
+  transition:opacity .4s;
+}
+#splash.hide{opacity:0; pointer-events:none}
+#splash .logo{
+  width:clamp(88px,22vw,120px); height:clamp(88px,22vw,120px); background:#fff; border-radius:26%;
+  display:flex; align-items:flex-end; justify-content:flex-start; padding:14%; gap:9%;
+  box-shadow:0 10px 30px rgba(0,0,0,.25);
+}
+#splash .logo b{display:block; width:26%; padding-bottom:26%; background:var(--green); border-radius:22%}
+#splash .logo b:nth-child(2){opacity:.72}
+#splash .logo b:nth-child(3){opacity:.45}
+.review-card{
+  background:var(--card); border:1px solid var(--line); border-radius:20px; padding:26px 18px;
+  text-align:center; min-height:210px; display:flex; flex-direction:column; justify-content:center; gap:10px;
+  box-shadow:var(--shadow); margin:14px 0;
+}
+.review-card .word{font-size:clamp(24px,7vw,34px); font-weight:800; direction:ltr}
+.review-card .fa{font-size:clamp(18px,5.4vw,26px); font-weight:700}
+.review-card .ex{color:var(--ink2); font-size:.9em; direction:ltr}
+.review-card .faex{color:var(--ink2); font-size:.9em}
+.opt{
+  display:block; width:100%; text-align:start; background:var(--card); border:1.5px solid var(--line);
+  border-radius:14px; padding:13px 15px; font:inherit; cursor:pointer; margin:9px 0;
+}
+.opt.ok{border-color:var(--green); background:var(--green-light); font-weight:700}
+.opt.no{border-color:var(--danger); background:var(--danger-bg)}
+.opt:disabled{cursor:default}
+.combo{position:sticky; top:56px; z-index:25; text-align:center; margin:6px 0}
+.stat3{display:grid; grid-template-columns:repeat(3,1fr); gap:8px; text-align:center}
+.stat3 .v{font-weight:800; font-size:1.25em}
+.rank-row{display:flex; align-items:center; gap:12px; padding:11px 4px; border-bottom:1px solid var(--line)}
+.rank-row:last-child{border-bottom:none}
+.rank-row .medal{font-size:26px; width:34px; text-align:center; flex:none}
+.timer{font-size:2.1em; font-weight:800; text-align:center; direction:ltr}
+.timer.danger{color:var(--danger)}
+@media (max-width:380px){ .stat3{grid-template-columns:repeat(3,1fr)} }
+</style>
+</head>
+<body>
+<div id="splash">
+  <div class="logo"><b></b><b></b><b></b></div>
+  <h1>جعبه لایتنر ۵M</h1>
+  <div>مرور هوشمند لغات انگلیسی با روش ۵ جعبه</div>
+  <div class="tiny" style="opacity:.8">ساختهٔ محمد مهدی محمودی</div>
+</div>
+<div id="app"></div>
+<div id="toast"></div>
+<div id="cheer"></div>
+<div id="mastery"><div class="bx"><div class="em">🎉</div><div id="masteryText" style="font-weight:800; font-size:1.1em"></div></div></div>
+<script>
+"use strict";
+/* ================= جعبه لایتنر ۵M — نسخهٔ وب (PWA) =================
+   پورت کامل ویژگی‌های نسخهٔ اندروید v1.2.1:
+   ۵ جعبه لایتنر، چندکاربره، پکیج‌ها، مرور کارتی و تایپی، آزمون چهارگزینه‌ای،
+   دردسرسازها، زنجیره و هدف روزانه، امتیاز و سطح، جدول رقابت، نشان‌ها، کامبو،
+   پشتیبان‌گیری، یادآور روزانه، حالت شب و تلفظ لغت. */
+
+/* ---------- ثابت‌ها ---------- */
+const APP_NAME = "جعبه لایتنر ۵M";
+const CREATOR = "محمد مهدی محمودی";
+const MAX_USERS = 5;
+const MANUAL_PACKAGE_NAME = "لغت‌های من";
+const BOX_COUNT = 5;
+const BOX_INTERVAL_DAYS = [1, 3, 7, 14, 30];
+const DAY_MS = 24 * 60 * 60 * 1000;
+const LEVEL_THRESHOLDS = [0, 150, 400, 800, 1500, 2500, 4000];
+const LEVEL_TITLES = ["تازه‌کار", "کوشا", "پیگیر", "سخت‌کوش", "ماهر", "استاد", "افسانه‌ای"];
+const ENCOURAGEMENTS = ["آفرین! 🎉", "عالی بود! 👏", "دمت گرم! ⭐", "بی‌نقص! 💪", "همین‌طور ادامه بده! 🚀", "چه حافظه‌ای! 🧠", "درست بود، عالی! ✨"];
+const COMBO_THRESHOLD = 3;
+const DIFFICULT_SESSION_LIMIT = 20;
+const QUIZ_MAX_QUESTIONS = 10;
+
+const ACHIEVEMENTS = [
+  { key: "FIRST_REVIEW", emoji: "🌱", title: "اولین قدم", desc: "اولین جلسهٔ مرور را تمام کن" },
+  { key: "STREAK_3", emoji: "🔥", title: "سه روز پیاپی", desc: "سه روز پشت سر هم مرور کن" },
+  { key: "STREAK_7", emoji: "⚡", title: "هفتهٔ کامل", desc: "هفت روز پشت سر هم مرور کن" },
+  { key: "STREAK_30", emoji: "👑", title: "یک ماه پیاپی", desc: "سی روز پشت سر هم مرور کن" },
+  { key: "WORDS_100", emoji: "📚", title: "صد لغت", desc: "مجموعاً ۱۰۰ لغت به پکیج‌هات اضافه کن" },
+  { key: "WORDS_300", emoji: "🎓", title: "سیصد لغت", desc: "مجموعاً ۳۰۰ لغت به پکیج‌هات اضافه کن" },
+  { key: "MASTERED_10", emoji: "🌟", title: "۱۰ لغت مسلط", desc: "۱۰ لغت را به جعبهٔ ۵ برسان" },
+  { key: "MASTERED_50", emoji: "💎", title: "۵۰ لغت مسلط", desc: "۵۰ لغت را به جعبهٔ ۵ برسان" },
+  { key: "QUIZ_10", emoji: "🏆", title: "آزمون‌باز", desc: "۱۰ آزمون چهارگزینه‌ای برگزار کن" },
+];
+
+/* ---------- پکیج نمونه (۵۰ لغت پرکاربرد) ---------- */
+const SAMPLE_PACKAGE = {
+  name: "۵۰ لغت پرکاربرد انگلیسی",
+  description: "پکیج نمونه برای تست جعبه لایتنر: ۵۰ لغت پرکاربرد با معنی فارسی، مثال انگلیسی و ترجمهٔ فارسی مثال",
+  words: [
+    {en:"abandon",fa:"رها کردن، ترک کردن",example:"He had to abandon his car in the snow.",faExample:"او مجبور شد ماشینش را در برف رها کند."},
+    {en:"ability",fa:"توانایی، قابلیت",example:"She has the ability to solve hard problems.",faExample:"او توانایی حل مسائل سخت را دارد."},
+    {en:"accept",fa:"پذیرفتن، قبول کردن",example:"I accept your apology.",faExample:"عذرخواهی‌ات را می‌پذیرم."},
+    {en:"achieve",fa:"به دست آوردن، محقق کردن",example:"You can achieve your goals with practice.",faExample:"با تمرین می‌توانی به هدفت برسی."},
+    {en:"advise",fa:"توصیه کردن، نصیحت کردن",example:"The doctor advised him to rest.",faExample:"دکتر به او استراحت را توصیه کرد."},
+    {en:"allow",fa:"اجازه دادن، گذاشتن",example:"Smoking is not allowed here.",faExample:"اینجا کشیدن سیگار مجاز نیست."},
+    {en:"amazing",fa:"شگفت‌انگیز، حیرت‌آور",example:"The view from the mountain was amazing.",faExample:"منظرهٔ کوه شگفت‌انگیز بود."},
+    {en:"ancient",fa:"باستانی، کهن",example:"We visited an ancient temple.",faExample:"ما از یک معبد باستانی دیدار کردیم."},
+    {en:"avoid",fa:"اجتناب کردن، دوری کردن",example:"Try to avoid eating late at night.",faExample:"سعی کن از غذا خوردن آخر شب پرهیز کنی."},
+    {en:"aware",fa:"آگاه، مطلع",example:"Are you aware of the risks?",faExample:"از خطرات خبر داری؟"},
+    {en:"balance",fa:"تعادل، توازن",example:"Try to keep a balance between work and rest.",faExample:"سعی کن بین کار و استراحت تعادل نگه داری."},
+    {en:"brave",fa:"شجاع، دلیر",example:"The brave firefighter saved the child.",faExample:"آتش‌نشان شجاع کودک را نجات داد."},
+    {en:"brief",fa:"کوتاه، مختصر",example:"He gave a brief summary of the report.",faExample:"او خلاصه‌ای کوتاه از گزارش داد."},
+    {en:"calm",fa:"آرام، بی‌تلاطم",example:"Try to stay calm during the exam.",faExample:"سعی کن سر امتحان آرام بمانی."},
+    {en:"capable",fa:"توانا، باکفایت",example:"She is capable of leading the team.",faExample:"او توان رهبری تیم را دارد."},
+    {en:"choose",fa:"انتخاب کردن، گزینش کردن",example:"You must choose one of these two options.",faExample:"باید یکی از این دو گزینه را انتخاب کنی."},
+    {en:"common",fa:"رایج، مشترک",example:"Ahmad is a common name in Iran.",faExample:"احمد در ایران اسم رایجی است."},
+    {en:"compare",fa:"مقایسه کردن",example:"Don't compare your life with others.",faExample:"زندگی‌ات را با دیگران مقایسه نکن."},
+    {en:"confirm",fa:"تأیید کردن، تصدیق کردن",example:"Please confirm your reservation by email.",faExample:"لطفاً رزروت را با ایمیل تأیید کن."},
+    {en:"confuse",fa:"گیج کردن، اشتباه گرفتن",example:"The map confused me completely.",faExample:"نقشه کاملاً گیجم کرد."},
+    {en:"courage",fa:"شجاعت، دل‌وجرئت",example:"It takes courage to admit a mistake.",faExample:"اعتراف به اشتباه شجاعت می‌خواهد."},
+    {en:"create",fa:"ساختن، خلق کردن",example:"This app was created for students.",faExample:"این اپ برای دانش‌آموزان ساخته شده است."},
+    {en:"decide",fa:"تصمیم گرفتن",example:"We decided to travel by train.",faExample:"ما تصمیم گرفتیم با قطار سفر کنیم."},
+    {en:"describe",fa:"توصیف کردن، شرح دادن",example:"Can you describe the man you saw?",faExample:"می‌توانی مردی را که دیدی توصیف کنی؟"},
+    {en:"discover",fa:"کشف کردن، پیدا کردن",example:"Scientists discovered a new species.",faExample:"دانشمندان گونهٔ تازه‌ای کشف کردند."},
+    {en:"effort",fa:"تلاش، زحمت",example:"Passing the exam requires real effort.",faExample:"قبولی در امتحان تلاش واقعی می‌خواهد."},
+    {en:"encourage",fa:"تشویق کردن، ترغیب کردن",example:"The teacher encouraged us to ask questions.",faExample:"معلم ما را به پرسیدن سؤال تشویق کرد."},
+    {en:"enough",fa:"کافی، بس",example:"We don't have enough time to wait.",faExample:"وقت کافی برای صبر نداریم."},
+    {en:"exchange",fa:"مبادله کردن، تبادل",example:"They exchanged phone numbers.",faExample:"آنها شماره تلفن‌هایشان را رد و بدل کردند."},
+    {en:"expect",fa:"انتظار داشتن، چشم‌به‌راه بودن",example:"I expect the package to arrive today.",faExample:"انتظار دارم مرسوله امروز برسد."},
+    {en:"familiar",fa:"آشنا، مأنوس",example:"His face looks familiar to me.",faExample:"چهره‌اش برایم آشنا به نظر می‌رسد."},
+    {en:"frequent",fa:"مکرر، پرتکرار",example:"Frequent practice makes words stick.",faExample:"تمرین مکرر لغت‌ها را ماندگار می‌کند."},
+    {en:"gather",fa:"جمع کردن، گرد آوردن",example:"The family gathered for dinner.",faExample:"خانواده برای شام جمع شدند."},
+    {en:"honest",fa:"صادق، درستکار",example:"An honest answer helps everyone.",faExample:"پاسخ صادقانه به همه کمک می‌کند."},
+    {en:"imagine",fa:"تصور کردن، خیال کردن",example:"Imagine living on a small island.",faExample:"تصور کن روی جزیره‌ای کوچک زندگی می‌کنی."},
+    {en:"improve",fa:"بهبود بخشیدن، بهتر کردن",example:"Reading every day will improve your vocabulary.",faExample:"هر روز خواندن، دایرهٔ لغاتت را بهتر می‌کند."},
+    {en:"interest",fa:"علاقه، سود",example:"She has a great interest in astronomy.",faExample:"او علاقهٔ زیادی به نجوم دارد."},
+    {en:"knowledge",fa:"دانش، معرفت",example:"Knowledge grows when you share it.",faExample:"دانش وقتی آن را به اشتراک بگذاری رشد می‌کند."},
+    {en:"likely",fa:"محتمل، احتمالاً",example:"It is likely to rain this evening.",faExample:"به احتمال زیاد امشب باران می‌بارد."},
+    {en:"mention",fa:"اشاره کردن، ذکر کردن",example:"He didn't mention the price at all.",faExample:"او اصلاً به قیمت اشاره نکرد."},
+    {en:"obvious",fa:"آشکار، بدیهی",example:"The answer was obvious to everyone.",faExample:"پاسخ برای همه بدیهی بود."},
+    {en:"opportunity",fa:"فرصت، موقعیت",example:"This job is a great opportunity for you.",faExample:"این شغل فرصت بزرگی برای توست."},
+    {en:"patient",fa:"صبور، شکیبا",example:"Be patient; results take time.",faExample:"صبور باش؛ نتیجه‌ها زمان می‌برند."},
+    {en:"polite",fa:"مؤدب، باادب",example:"The polite student greeted the teacher.",faExample:"دانش‌آموز مؤدب به معلم سلام کرد."},
+    {en:"prefer",fa:"ترجیح دادن",example:"I prefer tea to coffee.",faExample:"چای را به قهوه ترجیح می‌دهم."},
+    {en:"prevent",fa:"جلوگیری کردن، مانع شدن",example:"Exercise can prevent many illnesses.",faExample:"ورزش می‌تواند از بسیاری بیماری‌ها جلوگیری کند."},
+    {en:"purpose",fa:"هدف، منظور",example:"The purpose of this test is practice.",faExample:"هدف این آزمون تمرین است."},
+    {en:"reduce",fa:"کاهش دادن، کم کردن",example:"We must reduce the cost of production.",faExample:"باید هزینهٔ تولید را کم کنیم."},
+    {en:"require",fa:"نیازمند بودن، لازم داشتن",example:"This task requires full attention.",faExample:"این کار نیازمند توجه کامل است."},
+    {en:"success",fa:"موفقیت، کامیابی",example:"Success comes from small daily habits.",faExample:"موفقیت از عادت‌های کوچک روزانه می‌آید."}
+  ]
+};
+
+/* ---------- ذخیره‌سازی (localStorage به‌جای Room) ---------- */
+const STORE_KEY = "leitner5m_v1";
+let db = null;
+
+function defaultDb() {
+  return {
+    v: 1,
+    seq: 1,
+    activeUserId: null,
+    users: [], packages: [], words: [], achievements: [],
+    settings: { theme: "system", typingMode: false, randomOrder: true, ttsAuto: false, reminderOn: false, reminderHour: "20:00", lastReminderDay: 0 },
+  };
+}
+function loadDb() {
+  try {
+    const raw = localStorage.getItem(STORE_KEY);
+    if (raw) { db = Object.assign(defaultDb(), JSON.parse(raw)); db.settings = Object.assign(defaultDb().settings, db.settings || {}); return; }
+  } catch (e) { /* داده خراب بود؛ شروع تازه */ }
+  db = defaultDb();
+}
+function save() { localStorage.setItem(STORE_KEY, JSON.stringify(db)); }
+function nextId() { return db.seq++; }
+function nowMs() { return Date.now(); }
+
+/* ---------- ابزار تاریخ ---------- */
+function todayInt(d) {
+  const t = d || new Date();
+  return t.getFullYear() * 10000 + (t.getMonth() + 1) * 100 + t.getDate();
+}
+function intToDate(n) { return new Date(Math.floor(n / 10000), Math.floor(n / 100) % 100 - 1, n % 100); }
+function isNextDay(prev, cur) { return Math.round((intToDate(cur) - intToDate(prev)) / DAY_MS) === 1; }
+function tomorrowWindow(now) {
+  const t = new Date(now); t.setHours(0, 0, 0, 0);
+  return [t.getTime() + DAY_MS, t.getTime() + 2 * DAY_MS];
+}
+
+/* ---------- موتور لایتنر ---------- */
+const Leitner = {
+  intervalMs(box) { return BOX_INTERVAL_DAYS[box - 1] * DAY_MS; },
+  onCorrect(box, now) { const next = Math.min(box + 1, BOX_COUNT); return { box: next, nextReviewAt: now + this.intervalMs(next) }; },
+  onWrong(now) { return { box: 1, nextReviewAt: now + this.intervalMs(1) }; },
+};
+
+/* ---------- ابزار متن (پورت TextKit) ---------- */
+const TextKit = {
+  PUNCT: /[!"#$%&'()*+,\-./:;<=>?@[\\\]^_`{|}~\u200c]+/g,
+  normalize(raw) {
+    return (raw || "").toLowerCase().replace(/['\u2019]/g, "").replace(this.PUNCT, " ").trim().replace(/\s+/g, " ");
+  },
+  editDistance(a, b) {
+    if (a === b) return 0;
+    if (!a.length) return b.length;
+    if (!b.length) return a.length;
+    let prev = Array.from({ length: b.length + 1 }, (_, i) => i);
+    let curr = new Array(b.length + 1);
+    for (let i = 1; i <= a.length; i++) {
+      curr[0] = i;
+      for (let j = 1; j <= b.length; j++) {
+        curr[j] = Math.min(prev[j] + 1, curr[j - 1] + 1, prev[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
+      }
+      [prev, curr] = [curr, prev];
+    }
+    return prev[b.length];
+  },
+  isTypedCorrect(user, target) {
+    const a = this.normalize(user), b = this.normalize(target);
+    if (!a || !b) return false;
+    if (a === b) return true;
+    return this.editDistance(a, b) <= (b.length >= 8 ? 2 : 1);
+  },
+  parseBulkLines(text) {
+    const rows = []; let invalid = 0;
+    (text || "").split(/\r?\n/).forEach(rawLine => {
+      const line = rawLine.replace(/^[\s\u200c]*((\d+|[۰-۹]+)[.)ـ]|[•*\-–])\s*/, "").trim();
+      if (!line) return;
+      const seps = ["\t", " - ", " – ", ": ", ":", " = ", "=", " ، ", "، ", ", ", " , "];
+      let best = null;
+      for (const sep of seps) {
+        const idx = line.indexOf(sep);
+        if (idx > 0 && (best === null || idx < best.idx)) best = { idx, sep };
+      }
+      if (!best) { invalid++; return; }
+      const left = line.slice(0, best.idx).trim(), right = line.slice(best.idx + best.sep.length).trim();
+      if (!left || !right) { invalid++; } else { rows.push({ english: left.replace(/\s+/g, " "), persian: right.replace(/\s+/g, " ") }); }
+    });
+    return { rows, invalid };
+  },
+};
+
+/* ---------- ابزار نمایش ---------- */
+const FA_DIGITS = "۰۱۲۳۴۵۶۷۸۹";
+function toFa(x) { return String(x).replace(/\d/g, d => FA_DIGITS[+d]); }
+function faDate(ts) {
+  try { return new Date(ts).toLocaleDateString("fa-IR"); } catch (e) { return ""; }
+}
+function esc(s) {
+  return String(s ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+}
+const $app = () => document.getElementById("app");
+function shuffle(arr) { const a = arr.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
+
+let toastTimer = null;
+function toast(msg, ms) {
+  const el = document.getElementById("toast");
+  el.textContent = msg; el.classList.add("show");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => el.classList.remove("show"), ms || 2400);
+}
+let cheerTimer = null;
+function cheer(msg) {
+  const el = document.getElementById("cheer");
+  el.textContent = msg; el.classList.add("show");
+  clearTimeout(cheerTimer);
+  cheerTimer = setTimeout(() => el.classList.remove("show"), 1000);
+}
+function haptic(pattern) {
+  try { if (navigator.vibrate) navigator.vibrate(pattern); } catch (e) {}
+}
+function masteryShow(english) {
+  const el = document.getElementById("mastery");
+  document.getElementById("masteryText").innerHTML = "مسلط شدی! 🎉<br>«" + esc(english) + "» به جعبهٔ ۵ رسید";
+  el.classList.add("show"); haptic([30, 60, 30, 60]);
+  setTimeout(() => el.classList.remove("show"), 2000);
+}
+function speak(text) {
+  try {
+    if (!window.speechSynthesis) return;
+    speechSynthesis.cancel();
+    const u = new SpeechSynthesisUtterance(text);
+    u.lang = "en-US"; u.rate = 0.92;
+    speechSynthesis.speak(u);
+  } catch (e) {}
+}
+
+/* ---------- دیالوگ و تأیید ---------- */
+function openSheet(html) {
+  const ov = document.createElement("div");
+  ov.className = "overlay";
+  ov.innerHTML = '<div class="sheet">' + html + "</div>";
+  ov.addEventListener("click", e => { if (e.target === ov) ov.remove(); });
+  document.body.appendChild(ov);
+  return ov;
+}
+function confirmSheet(title, message, okLabel, cb, danger) {
+  const ov = openSheet(
+    "<h2>" + esc(title) + "</h2><p class='muted'>" + message + "</p>" +
+    "<div class='row' style='margin-top:16px'><button class='btn sec grow' id='cNo'>انصراف</button>" +
+    "<button class='btn grow " + (danger ? "danger" : "") + "' id='cOk'>" + esc(okLabel || "تأیید") + "</button></div>"
+  );
+  ov.querySelector("#cNo").onclick = () => ov.remove();
+  ov.querySelector("#cOk").onclick = () => { ov.remove(); cb(); };
+}
+
+/* ---------- کاربر فعال و آمار ---------- */
+function activeUser() { return db.users.find(u => u.id === db.activeUserId) || null; }
+function userPackages(userId) { return db.packages.filter(p => p.userId === userId); }
+function userWords(userId) { return db.words.filter(w => w.userId === userId); }
+function packageWords(pkgId) { return db.words.filter(w => w.packageId === pkgId); }
+function wordStats(words, now) {
+  const total = words.length;
+  const due = words.filter(w => w.nextReviewAt <= now).length;
+  const learned = words.filter(w => w.box === BOX_COUNT).length;
+  return { total, due, learned };
+}
+function userAchievements(userId) { return db.achievements.filter(a => a.userId === userId); }
+
+/* ---------- سطح و نشان ---------- */
+function levelOf(points) {
+  let lv = 1;
+  LEVEL_THRESHOLDS.forEach((t, i) => { if (points >= t) lv = i + 1; });
+  return Math.min(lv, LEVEL_TITLES.length);
+}
+function progressToNext(points) {
+  const lv = levelOf(points);
+  if (lv >= LEVEL_TITLES.length) return 1;
+  const floor = LEVEL_THRESHOLDS[lv - 1], next = LEVEL_THRESHOLDS[lv];
+  return Math.min(1, Math.max(0, (points - floor) / (next - floor)));
+}
+function pointsToNext(points) {
+  const lv = levelOf(points);
+  if (lv >= LEVEL_TITLES.length) return 0;
+  return Math.max(0, LEVEL_THRESHOLDS[lv] - points);
+}
+function achievementContext(userId) {
+  const user = activeUser();
+  const words = userWords(userId);
+  return {
+    hasReviewed: words.some(w => (w.correctCount + w.wrongCount) > 0),
+    totalWords: words.length,
+    learnedWords: words.filter(w => w.box === BOX_COUNT).length,
+    streakDays: user ? user.streakDays : 0,
+    points: user ? user.points : 0,
+    quizzesTaken: user ? user.quizzesTaken : 0,
+  };
+}
+function satisfiedAchievements(ctx) {
+  const s = [];
+  if (ctx.hasReviewed) s.push("FIRST_REVIEW");
+  if (ctx.streakDays >= 3) s.push("STREAK_3");
+  if (ctx.streakDays >= 7) s.push("STREAK_7");
+  if (ctx.streakDays >= 30) s.push("STREAK_30");
+  if (ctx.totalWords >= 100) s.push("WORDS_100");
+  if (ctx.totalWords >= 300) s.push("WORDS_300");
+  if (ctx.learnedWords >= 10) s.push("MASTERED_10");
+  if (ctx.learnedWords >= 50) s.push("MASTERED_50");
+  if (ctx.quizzesTaken >= 10) s.push("QUIZ_10");
+  return s;
+}
+function checkAndUnlockAchievements(userId) {
+  const have = new Set(userAchievements(userId).map(a => a.key));
+  const satisfied = satisfiedAchievements(achievementContext(userId));
+  let fresh = [];
+  satisfied.forEach(key => {
+    if (!have.has(key)) {
+      db.achievements.push({ userId, key, unlockedAt: nowMs() });
+      fresh.push(key);
+    }
+  });
+  if (fresh.length) {
+    save();
+    fresh.forEach(key => {
+      const a = ACHIEVEMENTS.find(x => x.key === key);
+      toast("🏅 نشان باز شده: " + a.emoji + " " + a.title, 3200);
+      haptic([40, 60, 40]);
+    });
+  }
+}
+
+/* ---------- ثبت پاسخ: زنجیره، هدف روزانه، امتیاز ---------- */
+function recordAnswer(userId, correct) {
+  const user = db.users.find(u => u.id === userId);
+  if (!user) return;
+  const today = todayInt();
+  const sameDay = user.lastActiveDay === today;
+  let streak;
+  if (sameDay) streak = user.streakDays;
+  else if (user.lastActiveDay && isNextDay(user.lastActiveDay, today)) streak = user.streakDays + 1;
+  else streak = 1;
+  user.streakDays = streak;
+  user.bestStreak = Math.max(user.bestStreak, streak);
+  user.lastActiveDay = today;
+  user.todayCount = sameDay ? user.todayCount + 1 : 1;
+  user.points += correct ? 10 : 3;
+  save();
+  checkAndUnlockAchievements(userId);
+}
+
+/* ---------- مسیریابی ---------- */
+let route = { name: "home", params: {} };
+let lastTab = "home";
+const TABS = ["home", "packages", "leaderboard", "profiles"];
+function go(name, params) {
+  if (TABS.includes(name)) lastTab = name;
+  route = { name, params: params || {} };
+  render();
+  window.scrollTo(0, 0);
+}
+function render() {
+  applyTheme();
+  const views = {
+    home: HomeScreen, packages: PackagesScreen, leaderboard: LeaderboardScreen,
+    profiles: ProfilesScreen, packageDetail: PackageDetailScreen, review: ReviewScreen,
+    quiz: QuizScreen, mistakes: MistakesScreen, achievements: AchievementsScreen, settings: SettingsScreen,
+    summary: SummaryScreen,
+  };
+  const view = views[route.name] || HomeScreen;
+  $app().innerHTML = view();
+  if (AFTER_RENDER[route.name]) AFTER_RENDER[route.name]();
+}
+const AFTER_RENDER = {};
+function applyTheme() {
+  const s = db.settings.theme;
+  const dark = s === "dark" || (s === "system" && window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches);
+  document.documentElement.setAttribute("data-theme", dark ? "dark" : "light");
+  const meta = document.querySelector('meta[name="theme-color"]');
+  if (meta) meta.content = dark ? "#0f1712" : "#1b8a3f";
+}
+
+/* ---------- اسکلت مشترک صفحات ---------- */
+function topbar(title, back, actions) {
+  return '<div class="topbar">' +
+    (back ? '<button class="iconbtn" onclick="go(\'' + lastTab + '\')">‹</button>' : "") +
+    "<h1>" + title + "</h1>" + (actions || "") + "</div>";
+}
+function navbar(active) {
+  const items = [
+    { id: "home", ic: "🏠", t: "خانه" },
+    { id: "packages", ic: "📚", t: "پکیج‌ها" },
+    { id: "leaderboard", ic: "🏆", t: "رقابت" },
+    { id: "profiles", ic: "👥", t: "کاربران" },
+  ];
+  return '<div class="navbar"><div class="inner">' + items.map(i =>
+    '<button class="navbtn ' + (i.id === active ? "on" : "") + '" onclick="go(\'' + i.id + '\')">' +
+    '<span class="ic">' + i.ic + "</span><span>" + i.t + "</span></button>"
+  ).join("") + "</div></div>";
+}
+
+/* ---------- صفحهٔ خانه ---------- */
+function difficultWords(userId, limit) {
+  return userWords(userId).filter(w => w.wrongCount > 0)
+    .sort((a, b) => b.wrongCount - a.wrongCount || b.correctCount - a.correctCount)
+    .slice(0, limit || 100);
+}
+
+function HomeScreen() {
+  const u = activeUser();
+  if (!u) return ProfilesScreen();
+  const now = nowMs();
+  const words = userWords(u.id);
+  const st = wordStats(words, now);
+  const diff = difficultWords(u.id, 100);
+  const tw = tomorrowWindow(now);
+  const tomorrow = words.filter(w => w.nextReviewAt > now && w.nextReviewAt <= tw[1]).length;
+  const lv = levelOf(u.points);
+  const goalDone = u.todayCount >= u.dailyGoal;
+  const goalPct = Math.min(100, Math.round(100 * u.todayCount / Math.max(1, u.dailyGoal)));
+  const masteredPct = st.total ? Math.round(100 * st.learned / st.total) : 0;
+
+  let dueCard;
+  if (st.due > 0) {
+    dueCard = '<div class="card" style="background:var(--green); color:#fff; border:none">' +
+      '<div class="row between"><div><div class="big">' + toFa(st.due) + "</div>" +
+      '<div style="opacity:.9">' + (st.due === 1 ? "لغت آمادهٔ مرور است" : "لغت آمادهٔ مرور هستند.") + "</div></div>" +
+      '<div style="font-size:44px">🗂️</div></div>' +
+      '<button class="btn" style="background:#fff; color:var(--green-dark); margin-top:10px" onclick="openReviewPicker()">شروع مرور (' + toFa(st.due) + " لغت)</button></div>";
+  } else {
+    dueCard = '<div class="card"><div class="empty" style="padding:22px 10px"><div class="em">🌤️</div>' +
+      "<div style='font-weight:700'>فعلاً لغتی برای مرور نیست</div>" +
+      "<div class='muted'>لغت‌های جدید در روزهای آینده سر وقت بازمی‌گردند." +
+      (tomorrow ? "<br>فردا " + toFa(tomorrow) + " لغت آمادهٔ مرور می‌شود؛ تا آن موقع می‌توانی با «آزمون چهارگزینه‌ای» تمرین کنی." : "") +
+      '</div><button class="btn sec" style="margin-top:12px" onclick="go(\'quiz\')">با آزمون جلو بزن! 🚀</button></div></div>';
+  }
+
+  return topbar("جعبه لایتنر ۵M", false,
+      '<button class="iconbtn" title="دردسرسازها" onclick="go(\'mistakes\')">📌</button>' +
+      '<button class="iconbtn" title="نشان‌ها" onclick="go(\'achievements\')">🏅</button>' +
+      '<button class="iconbtn" title="تنظیمات" onclick="go(\'settings\')">⚙️</button>') +
+    '<div class="muted" style="margin-top:4px">سلام، <b>' + esc(u.name) + "</b> 👋</div>" +
+    dueCard +
+    '<div class="row wrap" style="align-items:stretch">' +
+    '<div class="card grow" style="margin:6px 0"><div class="row"><span style="font-size:30px">🔥</span><div class="grow">' +
+    '<div class="big">' + toFa(u.streakDays) + ' <span style="font-size:.45em">روز پیاپی</span></div>' +
+    '<div class="muted">رکورد: ' + toFa(u.bestStreak) + " روز</div></div></div></div>" +
+    '<div class="card grow" style="margin:6px 0"><div class="row"><span style="font-size:30px">⭐</span><div class="grow">' +
+    '<div class="big">' + toFa(u.points) + ' <span style="font-size:.45em">امتیاز</span></div>' +
+    '<div class="muted">سطح ' + toFa(lv) + " · " + LEVEL_TITLES[lv - 1] + "</div></div></div></div></div>" +
+    '<div class="card"><div class="row between"><b>🎯 هدف امروز</b><span class="pill ' + (goalDone ? "" : "warn") + '">' +
+    (goalDone ? "هدف امروز را زدی! 🎉" : toFa(u.todayCount) + " از " + toFa(u.dailyGoal) + " لغت") + "</span></div>" +
+    '<div class="prog" style="margin-top:10px"><div style="width:' + goalPct + '%"></div></div>' +
+    '<div class="muted tiny" style="margin-top:6px">هر لغتی که مرور کنی این نوار پر می‌شود.</div></div>' +
+    '<div class="card"><div class="row between"><b>📈 تا سطح بعد</b><span class="pill">' +
+    (lv >= LEVEL_TITLES.length ? "بالاترین سطح را داری 👑" : toFa(pointsToNext(u.points)) + " امتیاز لازم داری (هر پاسخ درست +۱۰)") + "</span></div>" +
+    '<div class="prog" style="margin-top:10px"><div style="width:' + Math.round(100 * progressToNext(u.points)) + '%"></div></div></div>' +
+    '<div class="stat3 card">' +
+    "<div><div class='v'>" + toFa(st.total) + "</div><div class='muted tiny'>کل لغات</div></div>" +
+    "<div><div class='v'>" + toFa(st.learned) + "</div><div class='muted tiny'>لغت مسلط (جعبهٔ ۵)</div></div>" +
+    "<div><div class='v'>" + toFa(masteredPct) + "٪</div><div class='muted tiny'>لغت‌ها به جعبهٔ ۵ رسیده‌اند</div></div></div>" +
+    (diff.length ? '<div class="list-item" onclick="go(\'mistakes\')"><span style="font-size:26px">📌</span>' +
+      '<div class="grow"><div class="t">دردسرسازها</div><div class="muted">' + toFa(diff.length) + " لغت با بیشترین خطا</div></div><span>‹</span></div>" : "") +
+    '<div class="list-item" onclick="showBoxHelp()"><span style="font-size:26px">📦</span>' +
+    '<div class="grow"><div class="t">جعبه لایتنر چطور کار می‌کند؟</div><div class="muted">راهنمای ۵ جعبه و فاصلهٔ مرور</div></div><span>‹</span></div>' +
+    navbar("home");
+}
+function showBoxHelp() {
+  openSheet("<h2>جعبه لایتنر چطور کار می‌کند؟</h2>" +
+    "<p style='font-size:.92em'>هر لغت در یکی از ۵ جعبه است. وقتی معنی لغتی را بلد بودی یک جعبه بالا می‌رود و دفعهٔ بعد با فاصلهٔ بیشتری مرور می‌شود؛ اگر بلد نبودی به جعبهٔ ۱ برمی‌گردد و فردا دوباره می‌بینیش. فاصلهٔ مرور جعبه‌ها: فردا، ۳ روز بعد، ۷ روز بعد، ۲ هفته بعد و ۱ ماه بعد. کم‌کم لغت‌هایی که خوب یاد گرفتی بیشتر در جعبهٔ ۵ می‌مانند و فقط ماهانه مرور می‌خواهند.</p>" +
+    "<div class='stat3' style='margin-top:12px'>" + BOX_INTERVAL_DAYS.map((d, i) =>
+      "<div><div class='v'>" + toFa(i + 1) + "</div><div class='muted tiny'>" + toFa(d) + " روز</div></div>").join("") + "</div>" +
+    '<button class="btn" style="margin-top:16px" onclick="this.closest(\'.overlay\').remove()">متوجه شدم</button>');
+}
+function openReviewPicker() {
+  const u = activeUser();
+  const pkgs = userPackages(u.id);
+  const now = nowMs();
+  const ov = openSheet("<h2>مرور از کدام پکیج‌ها؟</h2><p class='muted'>اگر هیچ‌کدام را انتخاب نکنی، از همهٔ پکیج‌ها مرور می‌شود.</p>" +
+    pkgs.map(p => {
+      const w = wordStats(packageWords(p.id), now);
+      return "<label class='list-item' style='cursor:pointer'><input type='checkbox' class='rvpkg' value='" + p.id + "' style='width:18px;height:18px'>" +
+        "<div class='grow'><div class='t'>" + esc(p.name) + "</div><div class='muted'>" + toFa(w.due) + " لغت آمادهٔ مرور</div></div></label>";
+    }).join("") +
+    '<button class="btn" style="margin-top:14px" id="rvGo">شروع مرور</button>' +
+    '<button class="btn sec" style="margin-top:8px" id="rvCram">مرور متمرکز شب امتحان (بدون تغییر جعبه‌ها)</button>' +
+    '<button class="btn sec" style="margin-top:8px" onclick="this.closest(\'.overlay\').remove()">انصراف</button>');
+  ov.querySelector("#rvGo").onclick = () => {
+    const ids = Array.from(ov.querySelectorAll(".rvpkg:checked")).map(c => +c.value);
+    ov.remove();
+    startReview(0, ids, false);
+  };
+  ov.querySelector("#rvCram").onclick = () => {
+    const ids = Array.from(ov.querySelectorAll(".rvpkg:checked")).map(c => +c.value);
+    ov.remove();
+    startReview(0, ids, true);
+  };
+}
+
+/* ---------- جلسهٔ مرور ---------- */
+let session = null;
+function startReview(sourceId, packageIds, cram) {
+  const u = activeUser();
+  if (!u) { toast("اول یک کاربر فعال انتخاب کن."); go("profiles"); return; }
+  const now = nowMs();
+  let words;
+  if (sourceId === -2) {
+    words = difficultWords(u.id, DIFFICULT_SESSION_LIMIT);
+  } else {
+    const pool = (packageIds && packageIds.length ? packageIds.flatMap(id => packageWords(id)) : userWords(u.id));
+    words = cram ? pool.slice() : pool.filter(w => w.nextReviewAt <= now);
+  }
+  if (!words.length) { toast("فعلاً لغتی برای مرور نیست"); return; }
+  if (db.settings.randomOrder) words = shuffle(words);
+  session = { words, i: 0, revealed: false, typing: db.settings.typingMode, typed: "", judge: null,
+    correct: 0, wrong: 0, combo: 0, mastered: 0, cram: !!cram };
+  go("review");
+}
+
+function ReviewScreen() {
+  if (!session) return topbar("مرور", true) + '<div class="empty">جلسه‌ای در جریان نیست.</div>' + navbar("home");
+  const s = session;
+  const head = topbar(s.cram ? "مرور متمرکز شب امتحان" : "مرور", false,
+    '<span class="pill">' + toFa(Math.min(s.i + 1, s.words.length)) + " / " + toFa(s.words.length) + "</span>");
+  if (s.i >= s.words.length) return head + reviewSummary() + navbar("home");
+  const w = s.words[s.i];
+  let card;
+  if (s.typing) {
+    card = '<div class="review-card"><div class="fa">' + esc(w.persian) + "</div>" +
+      (w.faExample ? '<div class="faex">«' + esc(w.faExample) + "»</div>" : "") +
+      '<div class="muted tiny">معنی را در ذهنت بگو، بعد معادل انگلیسی را بنویس.</div>' +
+      (s.judge
+        ? '<div style="font-weight:800">' + judgeLabel(s.judge) + (s.judge === "wrong" ? ' <span dir="ltr" class="pill">' + esc(w.english) + "</span>" : "") + "</div>" +
+          (w.example ? '<div class="ex">' + esc(w.example) + "</div>" : "")
+        : '<input type="text" id="typedIn" dir="ltr" placeholder="معادل انگلیسی…" autocomplete="off" autocapitalize="off" spellcheck="false" ' +
+          'onkeydown="if(event.key===\'Enter\'){s.judge?rvNextTyped():rvCheckTyped()}">') +
+      "</div>";
+  } else {
+    card = '<div class="review-card">' +
+      '<div class="word">' + esc(w.english) + ' <button class="iconbtn" style="width:34px;height:34px;font-size:15px" onclick="speak(' + JSON.stringify(w.english).replace(/"/g, "&quot;") + ')">🔊</button></div>' +
+      (w.example ? '<div class="ex">' + esc(w.example) + "</div>" : "") +
+      (s.revealed
+        ? '<div class="fa">' + esc(w.persian) + "</div>" + (w.faExample ? '<div class="faex">«' + esc(w.faExample) + "»</div>" : "")
+        : '<div class="muted tiny">معنی را در ذهنت بگو، بعد دکمهٔ پایین صفحه را بزن.</div>') +
+      "</div>";
+  }
+  const combo = s.combo >= COMBO_THRESHOLD ? '<div class="combo"><span class="pill">🔥 کامبو ×' + toFa(s.combo) + "</span></div>" : "";
+  let actions;
+  if (s.typing) {
+    actions = s.judge
+      ? '<button class="btn" onclick="rvNextTyped()">لغت بعدی</button>'
+      : '<button class="btn" onclick="rvCheckTyped()">بررسی پاسخ</button>';
+  } else if (!s.revealed) {
+    actions = '<button class="btn" onclick="rvReveal()">نمایش معنی</button>';
+  } else {
+    actions = '<div class="row" style="gap:10px">' +
+      '<button class="btn danger grow" onclick="rvAnswer(false)">بلد نبودم</button>' +
+      '<button class="btn grow" onclick="rvAnswer(true)">بلد بودم</button></div>';
+  }
+  return head + combo + card +
+    '<div class="muted" style="text-align:center">✓ ' + toFa(s.correct) + " &nbsp;·&nbsp; ✗ " + toFa(s.wrong) + "</div>" +
+    '<div style="margin-top:10px">' + actions + "</div>" +
+    '<button class="btn sec" style="margin-top:10px" onclick="endSession()">پایان جلسه</button>' +
+    navbar("home");
+}
+AFTER_RENDER.review = () => {
+  const inp = document.getElementById("typedIn");
+  if (inp) { inp.focus(); inp.value = session ? session.typed : ""; }
+  if (session && !session.judge && !session.typing && db.settings.ttsAuto && session.spoken !== session.i) {
+    const w = session.words[session.i];
+    if (w) { session.spoken = session.i; speak(w.english); }
+  }
+};
+function SummaryScreen() {
+  return topbar("نتیجه", false) + reviewSummary() + navbar("home");
+}
+function judgeLabel(j) {
+  return j === "correct" ? "✓ درست بود!" : j === "close" ? "✓ درست بود (با بخشش خطای تایپی)" : "✗ درست این بود:";
+}
+function rvReveal() { if (session && !session.typing) { session.revealed = true; render(); } }
+function rvAnswer(correct) {
+  applyAnswer(correct);
+  if (correct) cheer(ENCOURAGEMENTS[Math.floor(Math.random() * ENCOURAGEMENTS.length)]);
+  session.i++; session.revealed = false;
+  if (session.i >= session.words.length) endSessionInner();
+  render();
+}
+function rvCheckTyped() {
+  const s = session, w = s.words[s.i];
+  const inp = document.getElementById("typedIn");
+  s.typed = inp ? inp.value : "";
+  if (!s.typed.trim()) { toast("معادل انگلیسی را بنویس."); return; }
+  const exact = TextKit.normalize(s.typed) === TextKit.normalize(w.english);
+  const ok = TextKit.isTypedCorrect(s.typed, w.english);
+  s.judge = exact ? "correct" : ok ? "close" : "wrong";
+  applyAnswer(ok);
+  if (ok) cheer(ENCOURAGEMENTS[Math.floor(Math.random() * ENCOURAGEMENTS.length)]);
+  haptic(ok ? 35 : 80);
+  render();
+}
+function rvNextTyped() {
+  const s = session;
+  s.judge = null; s.typed = "";
+  s.i++;
+  if (s.i >= s.words.length) { endSessionInner(); }
+  render();
+}
+function applyAnswer(correct) {
+  const s = session;
+  const w = s.words[s.i];
+  const u = activeUser();
+  const now = nowMs();
+  if (!s.cram) {
+    const res = correct ? Leitner.onCorrect(w.box, now) : Leitner.onWrong(now);
+    const reachedMastery = correct && res.box === BOX_COUNT && w.box < BOX_COUNT;
+    w.box = res.box; w.nextReviewAt = res.nextReviewAt;
+    if (reachedMastery) { s.mastered++; masteryShow(w.english); }
+  }
+  w.lastReviewAt = now;
+  if (correct) { w.correctCount++; s.correct++; s.combo++; } else { w.wrongCount++; s.wrong++; s.combo = 0; }
+  save();
+  recordAnswer(u.id, correct);
+}
+function endSession() { endSessionInner(); render(); }
+function endSessionInner() {
+  const s = session;
+  if (s && (s.correct + s.wrong) > 0) checkAndUnlockAchievements(activeUser().id);
+  if (s) lastSummary = { correct: s.correct, wrong: s.wrong, mastered: s.mastered, total: s.words.length, cram: s.cram };
+  session = null;
+  if (route.name === "review") route.name = "summary";
+}
+let lastSummary = null;
+function reviewSummary() {
+  const s = lastSummary || { correct: 0, wrong: 0, mastered: 0, total: 0 };
+  return '<div class="card" style="text-align:center; padding:30px 16px"><div style="font-size:52px">' +
+    (s.wrong === 0 && s.correct > 0 ? "🏆" : "🎉") + "</div>" +
+    "<h2>جلسهٔ مرور تمام شد!</h2><div class='stat3' style='margin-top:14px'>" +
+    "<div><div class='v' style='color:var(--green)'>" + toFa(s.correct) + "</div><div class='muted tiny'>پاسخ درست</div></div>" +
+    "<div><div class='v' style='color:var(--danger)'>" + toFa(s.wrong) + "</div><div class='muted tiny'>غلط</div></div>" +
+    "<div><div class='v'>" + toFa(s.mastered) + "</div><div class='muted tiny'>مسلط شدی!</div></div></div>" +
+    (s.cram ? "<div class='muted tiny' style='margin-top:10px'>تمرین بدون تغییر جعبه‌ها؛ عالی برای شب امتحان</div>" : "") +
+    '<button class="btn" style="margin-top:16px" onclick="go(\'home\')">ادامه بده</button>' +
+    '<button class="btn sec" style="margin-top:8px" onclick="go(\'quiz\')">با آزمون جلو بزن!</button></div>';
+}
+
+/* ---------- صفحهٔ پکیج‌ها ---------- */
+function PackagesScreen() {
+  const u = activeUser();
+  if (!u) return ProfilesScreen();
+  const now = nowMs();
+  const pkgs = userPackages(u.id);
+  let body;
+  if (!pkgs.length) {
+    body = '<div class="card"><div class="empty"><div class="em">📚</div>' +
+      "<div style='font-weight:700'>هنوز هیچ پکیجی نداری. اولین پکیج لغات را اضافه کن تا مرور را شروع کنی.</div></div>" +
+      '<button class="btn sec" onclick="importSamplePackage()">پکیج نمونه (۵۰ لغت)</button></div>';
+  } else {
+    body = pkgs.map(p => {
+      const st = wordStats(packageWords(p.id), now);
+      const pct = st.total ? Math.round(100 * st.learned / st.total) : 0;
+      return '<div class="list-item" onclick="go(\'packageDetail\',{pkgId:' + p.id + '})">' +
+        '<span style="font-size:24px">📦</span>' +
+        '<div class="grow"><div class="t">' + esc(p.name) + "</div>" +
+        '<div class="muted">' + toFa(st.total) + " لغت · " + toFa(st.due) + " آمادهٔ مرور · " + toFa(st.learned) + " مسلط</div>" +
+        '<div class="prog" style="margin-top:6px; height:6px"><div style="width:' + pct + '%"></div></div></div>' +
+        "<span>‹</span></div>";
+    }).join("");
+  }
+  return topbar("پکیج‌های من", false,
+      '<button class="iconbtn" title="افزودن پکیج" onclick="openAddPackage()">➕</button>' +
+      '<button class="iconbtn" title="افزودن از فایل JSON" onclick="document.getElementById(\'jsonFile\').click()">📥</button>') +
+    '<input type="file" id="jsonFile" accept=".json,application/json" style="display:none" onchange="importJsonFile(this)">' +
+    body +
+    '<div class="row" style="margin-top:14px; gap:8px">' +
+    '<button class="btn grow" onclick="openAddPackage()">پکیج جدید</button>' +
+    '<button class="btn sec grow" onclick="importSamplePackage()">پکیج نمونه (۵۰ لغت)</button></div>' +
+    '<div class="card" style="margin-top:12px"><b class="tiny">قالب فایل JSON:</b>' +
+    '<pre class="tiny" dir="ltr" style="overflow-x:auto; background:var(--bg); padding:10px; border-radius:10px">{ "name": "نام پکیج", "description": "توضیح",\n  "words": [ { "en": "book", "fa": "کتاب", "example": "...", "faExample": "..." } ] }</pre>' +
+    '<div class="muted tiny">هر لغت باید هم «en» و هم «fa» داشته باشد؛ لغت تکراری نادیده گرفته می‌شود.</div></div>' +
+    navbar("packages");
+}
+function openAddPackage() {
+  const ov = openSheet("<h2>پکیج جدید</h2>" +
+    '<label class="field">نام پکیج</label><input type="text" id="pkgName" placeholder="مثلاً واژگان کنکور">' +
+    '<label class="field">توضیح (اختیاری)</label><input type="text" id="pkgDesc" placeholder="مثلاً لغات کتاب زبان پایهٔ دهم">' +
+    '<div class="row" style="margin-top:16px"><button class="btn sec grow" onclick="this.closest(\'.overlay\').remove()">انصراف</button>' +
+    '<button class="btn grow" id="pkgOk">افزودن</button></div>');
+  ov.querySelector("#pkgOk").onclick = () => {
+    const name = ov.querySelector("#pkgName").value.trim().replace(/\s+/g, " ");
+    const desc = ov.querySelector("#pkgDesc").value.trim();
+    if (!name) { toast("نام پکیج نمی‌تواند خالی باشد."); return; }
+    const u = activeUser();
+    if (userPackages(u.id).some(p => p.name === name)) { toast("پکیجی با این نام قبلاً در این پکیج ثبت شده."); return; }
+    db.packages.push({ id: nextId(), userId: u.id, name, description: desc, createdAt: nowMs() });
+    save(); ov.remove(); toast("پکیج اضافه شد"); render();
+  };
+}
+function importSamplePackage() {
+  const u = activeUser();
+  if (userPackages(u.id).some(p => p.name === SAMPLE_PACKAGE.name)) {
+    toast("پکیج نمونه قبلاً اضافه شده است؛ در لیست پکیج‌ها پیدایش می‌کنی."); return;
+  }
+  const rep = importPackageObject(SAMPLE_PACKAGE, u.id);
+  toast("«" + SAMPLE_PACKAGE.name + "» به پکیج اضافه شد (" + toFa(rep.imported) + " لغت" +
+    (rep.skippedInFile ? "، " + toFa(rep.skippedInFile) + " تکراری نادیده گرفته شد" : "") + ")");
+  render();
+}
+function importPackageObject(parsed, userId) {
+  const now = nowMs();
+  const pkg = { id: nextId(), userId, name: parsed.name || "پکیج بدون نام", description: parsed.description || "", createdAt: now };
+  let skipped = 0, imported = 0;
+  const existing = new Set(db.words.filter(w => w.packageId === pkg.id).map(w => w.english));
+  (parsed.words || []).forEach(w => {
+    const en = String(w.en || "").trim().replace(/\s+/g, " ");
+    const fa = String(w.fa || "").trim().replace(/\s+/g, " ");
+    if (!en || !fa) { skipped++; return; }
+    const key = en.toLowerCase();
+    if (existing.has(key)) { skipped++; return; }
+    existing.add(key);
+    db.words.push({
+      id: nextId(), packageId: pkg.id, userId, english: en, persian: fa,
+      example: (w.example || "").trim() || null, faExample: (w.faExample || "").trim() || null,
+      box: 1, nextReviewAt: now, lastReviewAt: null, correctCount: 0, wrongCount: 0, createdAt: now,
+    });
+    imported++;
+  });
+  db.packages.push(pkg);
+  save();
+  return { imported, skippedInFile: skipped, name: pkg.name };
+}
+function importJsonFile(input) {
+  const file = input.files && input.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = () => {
+    const u = activeUser();
+    let parsed;
+    try { parsed = JSON.parse(reader.result); } catch (e) {
+      toast("ساختار فایل JSON معتبر نیست. لطفاً قالب نمونه را بررسی کنید."); return;
+    }
+    if (!parsed || typeof parsed !== "object" || !Array.isArray(parsed.words)) {
+      toast("ساختار فایل JSON معتبر نیست. لطفاً قالب نمونه را بررسی کنید."); return;
+    }
+    if (!parsed.words.length) { toast("در فایل هیچ لغتی پیدا نشد. آرایهٔ «words» نمی‌تواند خالی باشد."); return; }
+    const rep = importPackageObject(parsed, u.id);
+    if (!rep.imported) { toast("همهٔ لغت‌های فایل تکراری بودند و چیزی برای افزودن باقی نماند."); }
+    else toast("«" + rep.name + "» به پکیج اضافه شد (" + toFa(rep.imported) + " لغت" +
+      (rep.skippedInFile ? "، " + toFa(rep.skippedInFile) + " تکراری نادیده گرفته شد" : "") + ")");
+    render();
+  };
+  reader.readAsText(file, "utf-8");
+  input.value = "";
+}
+
+/* ---------- جزئیات پکیج ---------- */
+let pkgSearch = "";
+function PackageDetailScreen() {
+  const p = db.packages.find(x => x.id === route.params.pkgId);
+  if (!p) return topbar("پکیج", true) + '<div class="card empty">این پکیج پیدا نشد؛ ممکن است حذف شده باشد.</div>' + navbar("packages");
+  const now = nowMs();
+  const all = packageWords(p.id);
+  const st = wordStats(all, now);
+  const q = pkgSearch.trim().toLowerCase();
+  const words = q ? all.filter(w => w.english.toLowerCase().includes(q) || w.persian.includes(q)) : all;
+  return topbar(esc(p.name), true,
+      '<button class="iconbtn" title="حذف پکیج" onclick="confirmDeletePackage(' + p.id + ')">🗑️</button>') +
+    (p.description ? '<div class="muted" style="margin-top:2px">' + esc(p.description) + "</div>" : "") +
+    '<div class="stat3 card">' +
+    "<div><div class='v'>" + toFa(st.total) + "</div><div class='muted tiny'>لغت</div></div>" +
+    "<div><div class='v' style='color:var(--warn)'>" + toFa(st.due) + "</div><div class='muted tiny'>آمادهٔ مرور</div></div>" +
+    "<div><div class='v' style='color:var(--green)'>" + toFa(st.learned) + "</div><div class='muted tiny'>لغت مسلط از</div></div></div>" +
+    '<div class="row wrap" style="gap:8px">' +
+    '<button class="btn grow" onclick="startReview(0,[' + p.id + '],false)">شروع مرور (' + toFa(st.due) + ")</button>" +
+    '<button class="btn sec grow" onclick="startQuiz(' + p.id + ')">آزمون چهارگزینه‌ای از این پکیج</button></div>' +
+    '<div class="row wrap" style="gap:8px; margin-top:8px">' +
+    '<button class="btn sec grow" onclick="openAddWord(' + p.id + ')">افزودن لغت جدید</button>' +
+    '<button class="btn sec grow" onclick="openBulkAdd(' + p.id + ')">افزودن دسته‌جمعی لغت</button></div>' +
+    '<input type="text" placeholder="جست‌وجوی لغت در این پکیج" value="' + esc(pkgSearch) + '" oninput="pkgSearchInput(this.value)" id="pkgQ" style="margin-top:14px">' +
+    (all.length ? '<div class="card" style="padding:6px 14px">' +
+      (words.length ? words.map(w =>
+        '<div class="word-row"><div class="grow"><div class="en">' + esc(w.english) +
+        ' <button class="iconbtn" style="width:28px;height:28px;font-size:13px;vertical-align:middle" onclick="speak(' + JSON.stringify(w.english).replace(/"/g, "&quot;") + ')">🔊</button></div>' +
+        '<div class="muted">' + esc(w.persian) + (w.example ? " · <span dir='ltr'>" + esc(w.example) + "</span>" : "") + "</div></div>" +
+        '<span class="boxchip">جعبهٔ ' + toFa(w.box) + "</span>" +
+        '<button class="iconbtn" style="width:32px;height:32px;font-size:14px" title="ویرایش لغت" onclick="openEditWord(' + w.id + ')">✏️</button>' +
+        '<button class="iconbtn" style="width:32px;height:32px;font-size:14px" title="انتقال به پکیج دیگر" onclick="openMoveWord(' + w.id + ')">↗</button>' +
+        '<button class="iconbtn" style="width:32px;height:32px;font-size:14px" title="حذف لغت" onclick="confirmDeleteWord(' + w.id + ')">🗑️</button></div>'
+      ).join("") : '<div class="empty" style="padding:16px">لغتی با این عبارت پیدا نشد.</div>') + "</div>"
+      : '<div class="card"><div class="empty" style="padding:20px"><div class="em">✨</div>' +
+        "<div style='font-weight:700'>همهٔ لغت‌های جدید الان در جعبهٔ ۱ هستند و آمادهٔ اولین مرور!</div>" +
+        '<div class="muted">با «افزودن لغت جدید» یا «افزودن دسته‌جمعی» شروع کن.</div></div></div>') +
+    navbar("packages");
+}
+function pkgSearchInput(v) {
+  pkgSearch = v; render();
+  const el = document.getElementById("pkgQ");
+  if (el) { el.focus(); try { el.setSelectionRange(el.value.length, el.value.length); } catch (e) {} }
+}
+function confirmDeletePackage(pkgId) {
+  const p = db.packages.find(x => x.id === pkgId);
+  confirmSheet("حذف پکیج", "«" + esc(p.name) + "» و همهٔ لغت‌های آن برای همیشه حذف می‌شوند. مطمئنی؟", "حذف", () => {
+    db.words = db.words.filter(w => w.packageId !== pkgId);
+    db.packages = db.packages.filter(x => x.id !== pkgId);
+    save(); toast("پکیج حذف شد"); go("packages");
+  }, true);
+}
+function openAddWord(pkgId) {
+  const ov = openSheet("<h2>افزودن لغت به این پکیج</h2>" +
+    '<label class="field">لغت انگلیسی (مثلاً book)</label><input type="text" id="wEn" dir="ltr" autocomplete="off">' +
+    '<label class="field">معنی فارسی (مثلاً کتاب)</label><input type="text" id="wFa">' +
+    '<label class="field">مثال انگلیسی (اختیاری)</label><input type="text" id="wEx" dir="ltr" autocomplete="off">' +
+    '<label class="field">معنی فارسی مثال (اختیاری)</label><input type="text" id="wFaEx">' +
+    '<div class="row" style="margin-top:16px"><button class="btn sec grow" onclick="this.closest(\'.overlay\').remove()">انصراف</button>' +
+    '<button class="btn grow" id="wOk">افزودن</button></div>');
+  ov.querySelector("#wOk").onclick = () => {
+    const res = addManualWord(pkgId,
+      ov.querySelector("#wEn").value, ov.querySelector("#wFa").value,
+      ov.querySelector("#wEx").value, ov.querySelector("#wFaEx").value);
+    if (res.ok) { ov.remove(); toast("«" + res.en + "» به پکیج اضافه شد"); render(); }
+    else toast(res.msg);
+  };
+  setTimeout(() => ov.querySelector("#wEn").focus(), 50);
+}
+function addManualWord(pkgId, en0, fa0, ex0, faEx0) {
+  const u = activeUser();
+  const en = String(en0 || "").trim().replace(/\s+/g, " ");
+  const fa = String(fa0 || "").trim().replace(/\s+/g, " ");
+  const ex = String(ex0 || "").trim() || null;
+  const faEx = String(faEx0 || "").trim() || null;
+  if (!en || !fa) return { ok: false, msg: "هم «لغت انگلیسی» و هم «معنی فارسی» باید پر شود." };
+  if (en.length > 120 || fa.length > 300 || (ex || "").length > 600 || (faEx || "").length > 600)
+    return { ok: false, msg: "متن واردشده بیش از حد طولانی است." };
+  const clash = db.words.some(w => w.packageId === pkgId && w.english.toLowerCase() === en.toLowerCase());
+  if (clash) return { ok: false, msg: "«" + en + "» قبلاً در این پکیج ثبت شده." };
+  const now = nowMs();
+  db.words.push({ id: nextId(), packageId: pkgId, userId: u.id, english: en, persian: fa, example: ex, faExample: faEx,
+    box: 1, nextReviewAt: now, lastReviewAt: null, correctCount: 0, wrongCount: 0, createdAt: now });
+  save();
+  return { ok: true, en, fa };
+}
+function openEditWord(wordId) {
+  const w = db.words.find(x => x.id === wordId);
+  const ov = openSheet("<h2>ویرایش لغت</h2>" +
+    '<label class="field">لغت انگلیسی</label><input type="text" id="eEn" dir="ltr" value="' + esc(w.english) + '">' +
+    '<label class="field">معنی فارسی</label><input type="text" id="eFa" value="' + esc(w.persian) + '">' +
+    '<label class="field">مثال انگلیسی (اختیاری)</label><input type="text" id="eEx" dir="ltr" value="' + esc(w.example || "") + '">' +
+    '<label class="field">معنی فارسی مثال (اختیاری)</label><input type="text" id="eFaEx" value="' + esc(w.faExample || "") + '">' +
+    '<div class="row" style="margin-top:16px"><button class="btn sec grow" onclick="this.closest(\'.overlay\').remove()">انصراف</button>' +
+    '<button class="btn grow" id="eOk">ذخیره</button></div>');
+  ov.querySelector("#eOk").onclick = () => {
+    const en = ov.querySelector("#eEn").value.trim().replace(/\s+/g, " ");
+    const fa = ov.querySelector("#eFa").value.trim().replace(/\s+/g, " ");
+    const ex = ov.querySelector("#eEx").value.trim() || null;
+    const faEx = ov.querySelector("#eFaEx").value.trim() || null;
+    if (!en || !fa) { toast("هم «لغت انگلیسی» و هم «معنی فارسی» باید پر شود."); return; }
+    if (en.length > 120 || fa.length > 300 || (ex || "").length > 600 || (faEx || "").length > 600) { toast("متن واردشده بیش از حد طولانی است."); return; }
+    const clash = db.words.some(x => x.packageId === w.packageId && x.id !== w.id && x.english.toLowerCase() === en.toLowerCase());
+    if (clash) { toast("«" + en + "» قبلاً در این پکیج ثبت شده."); return; }
+    w.english = en; w.persian = fa; w.example = ex; w.faExample = faEx;
+    save(); ov.remove(); toast("لغت تنظیم شد."); render();
+  };
+}
+function openMoveWord(wordId) {
+  const u = activeUser();
+  const w = db.words.find(x => x.id === wordId);
+  const others = userPackages(u.id).filter(p => p.id !== w.packageId);
+  if (!others.length) { toast("برای انتقال، اول پکیج دیگری بساز."); return; }
+  const ov = openSheet("<h2>انتقال لغت</h2><p class='muted'>«" + esc(w.english) + "» به کدام پکیج منتقل شود؟</p>" +
+    '<select id="mvSel">' + others.map(p => '<option value="' + p.id + '">' + esc(p.name) + "</option>").join("") + "</select>" +
+    '<div class="row" style="margin-top:16px"><button class="btn sec grow" onclick="this.closest(\'.overlay\').remove()">انصراف</button>' +
+    '<button class="btn grow" id="mvOk">انتقال</button></div>');
+  ov.querySelector("#mvOk").onclick = () => {
+    const target = +ov.querySelector("#mvSel").value;
+    const clash = db.words.some(x => x.packageId === target && x.english.toLowerCase() === w.english.toLowerCase());
+    if (clash) { toast("در پکیج مقصد لغتی با همین عبارت هست؛ اول آن را تغییر بده."); return; }
+    w.packageId = target;
+    save(); ov.remove(); toast("لغت منتقل شد"); render();
+  };
+}
+function confirmDeleteWord(wordId) {
+  const w = db.words.find(x => x.id === wordId);
+  confirmSheet("حذف لغت", "«" + esc(w.english) + "» از پکیج حذف می‌شود. مطمئنی؟", "حذف", () => {
+    db.words = db.words.filter(x => x.id !== wordId);
+    save(); toast("لغت حذف شد"); render();
+  }, true);
+}
+function openBulkAdd(pkgId) {
+  const p = db.packages.find(x => x.id === pkgId);
+  const ov = openSheet("<h2>افزودن دسته‌جمعی لغت</h2>" +
+    "<p class='muted'>لیست لغات را این‌جا بچسبان. هر خط یک لغت: «book - کتاب». جداکننده‌های مجاز: تیر ( - )، دونقطه (:)، مساوی (=) و کاما (،).</p>" +
+    '<textarea id="bulkTxt" rows="7" placeholder="book - کتاب&#10;apple: سیب&#10;city = شهر"></textarea>' +
+    '<div class="row" style="margin-top:16px"><button class="btn sec grow" onclick="this.closest(\'.overlay\').remove()">انصراف</button>' +
+    '<button class="btn grow" id="bulkOk">افزودن همه</button></div>');
+  ov.querySelector("#bulkOk").onclick = () => {
+    const parsed = TextKit.parseBulkLines(ov.querySelector("#bulkTxt").value);
+    if (!parsed.rows.length) {
+      toast("هیچ جفت «لغت - معنی» معتبری پیدا نشد. هر خط را مثل «book - کتاب» بنویس." +
+        (parsed.invalid ? " (" + toFa(parsed.invalid) + " خط نامعتبر رد شد)" : ""));
+      return;
+    }
+    const u = activeUser(); const now = nowMs();
+    let added = 0, dup = 0;
+    const existing = new Set(db.words.filter(w => w.packageId === pkgId).map(w => w.english.toLowerCase()));
+    parsed.rows.forEach(r => {
+      const key = r.english.toLowerCase();
+      if (existing.has(key)) { dup++; return; }
+      existing.add(key);
+      db.words.push({ id: nextId(), packageId: pkgId, userId: u.id, english: r.english, persian: r.persian,
+        example: null, faExample: null, box: 1, nextReviewAt: now, lastReviewAt: null, correctCount: 0, wrongCount: 0, createdAt: now });
+      added++;
+    });
+    save(); ov.remove();
+    toast("افزودن دسته‌جمعی انجام شد: " + toFa(added) + " لغت اضافه شد" +
+      (dup ? "، " + toFa(dup) + " لغت تکراری نادیده گرفته شد" : "") +
+      (parsed.invalid ? "، " + toFa(parsed.invalid) + " خط نامعتبر رد شد" : "") + " به «" + p.name + "»");
+    render();
+  };
+}
+
+/* ---------- مدیریت کاربران ---------- */
+function ProfilesScreen() {
+  const users = db.users;
+  const now = nowMs();
+  let body;
+  if (!users.length) {
+    body = '<div class="card"><div class="empty"><div class="em">👥</div>' +
+      "<div style='font-weight:700'>هنوز هیچ کاربری نساخته‌ای؛ اولین کاربر را اضافه کن.</div>" +
+      "<div class='muted'>هر کاربر دنیای خودش را دارد: پکیج‌ها، لغت‌ها و پیشرفت جعبه‌ها برای هر کاربر جداگانه ذخیره می‌شود.</div></div></div>";
+  } else {
+    body = users.map(u => {
+      const st = wordStats(userWords(u.id), now);
+      const on = u.id === db.activeUserId;
+      return '<div class="list-item" style="' + (on ? "border-color:var(--green); border-width:2px" : "") + '" onclick="setActiveUser(' + u.id + ')">' +
+        '<span style="font-size:26px">' + (on ? "🟢" : "👤") + "</span>" +
+        '<div class="grow"><div class="t">' + esc(u.name) + (on ? ' <span class="pill">کاربر فعال</span>' : "") + "</div>" +
+        '<div class="muted">' + toFa(st.total) + " لغت · " + toFa(u.points) + " امتیاز · 🔥 " + toFa(u.streakDays) + " روز پیاپی</div></div>" +
+        '<button class="iconbtn" title="تغییر اسم" onclick="event.stopPropagation(); openRenameUser(' + u.id + ')">✏️</button>' +
+        '<button class="iconbtn" title="حذف کاربر" onclick="event.stopPropagation(); confirmDeleteUser(' + u.id + ')">🗑️</button></div>';
+    }).join("");
+  }
+  return topbar("مدیریت کاربران", false, "") +
+    '<div class="muted" style="margin:2px 0 6px">پکیج‌ها، لغت‌های اضافه‌شده و پیشرفت جعبه‌ها برای هر کاربر جداگانه ذخیره می‌شود. کاربر فعال را انتخاب کن تا محتوای آموزشی او نمایش داده شود.</div>' +
+    body +
+    '<button class="btn" style="margin-top:10px" onclick="openAddUser()">افزودن کاربر جدید</button>' +
+    '<div class="muted tiny" style="margin-top:6px">تا ۵ کاربر بساز؛ هر کاربر پکیج‌ها، لغت‌ها و پیشرفت خودش را دارد.</div>' +
+    navbar("profiles");
+}
+function openAddUser() {
+  if (db.users.length >= MAX_USERS) { toast("حداکثر ۵ کاربر می‌توانی بسازی؛ اول یکی را حذف کن."); return; }
+  const ov = openSheet("<h2>کاربر جدید</h2><p class='muted'>اسم کاربر را بنویس؛ هر کاربر دنیای خودش را دارد.</p>" +
+    '<input type="text" id="uName" placeholder="اسم کاربر">' +
+    '<div class="row" style="margin-top:16px"><button class="btn sec grow" onclick="this.closest(\'.overlay\').remove()">انصراف</button>' +
+    '<button class="btn grow" id="uOk">ایجاد</button></div>');
+  ov.querySelector("#uOk").onclick = () => {
+    const name = ov.querySelector("#uName").value.trim().replace(/\s+/g, " ");
+    if (!name) { toast("اسم کاربر نمی‌تواند خالی باشد."); return; }
+    const isFirst = db.users.length === 0;
+    const u = { id: nextId(), name, createdAt: nowMs(), streakDays: 0, bestStreak: 0, lastActiveDay: 0,
+      dailyGoal: 20, todayCount: 0, points: 0, quizzesTaken: 0 };
+    db.users.push(u);
+    if (isFirst) db.activeUserId = u.id;
+    save(); ov.remove(); toast("کاربر «" + name + "» ساخته شد");
+    setActiveUser(u.id);
+  };
+  setTimeout(() => ov.querySelector("#uName").focus(), 50);
+}
+function setActiveUser(id) {
+  db.activeUserId = id;
+  save();
+  go("home");
+}
+function openRenameUser(id) {
+  const u = db.users.find(x => x.id === id);
+  const ov = openSheet("<h2>تغییر اسم کاربر</h2><input type='text' id='rName' value='" + esc(u.name) + "'>" +
+    '<div class="row" style="margin-top:16px"><button class="btn sec grow" onclick="this.closest(\'.overlay\').remove()">انصراف</button>' +
+    '<button class="btn grow" id="rOk">ذخیره</button></div>');
+  ov.querySelector("#rOk").onclick = () => {
+    const name = ov.querySelector("#rName").value.trim().replace(/\s+/g, " ");
+    if (!name) { toast("اسم کاربر نمی‌تواند خالی باشد."); return; }
+    u.name = name; save(); ov.remove(); toast("تغییرات ذخیره شد"); render();
+  };
+}
+function confirmDeleteUser(id) {
+  const u = db.users.find(x => x.id === id);
+  const st = wordStats(userWords(id), nowMs());
+  confirmSheet("حذف کاربر",
+    "«" + esc(u.name) + "» به‌همراه همهٔ پکیج‌ها، " + toFa(st.total) + " لغت و پیشرفتش حذف می‌شود. این کار برگشت‌پذیر نیست. مطمئنی؟", "حذف",
+    () => {
+      db.words = db.words.filter(w => w.userId !== id);
+      db.packages = db.packages.filter(p => p.userId !== id);
+      db.achievements = db.achievements.filter(a => a.userId !== id);
+      db.users = db.users.filter(x => x.id !== id);
+      if (db.activeUserId === id) db.activeUserId = db.users.length ? db.users[0].id : null;
+      save(); toast("کاربر و همهٔ داده‌هایش حذف شد");
+      render();
+    }, true);
+}
+
+/* ---------- آزمون چهارگزینه‌ای ---------- */
+let quiz = null;
+function startQuiz(packageId) {
+  const u = activeUser();
+  if (!u) { toast("اول یک کاربر فعال انتخاب کن."); go("profiles"); return; }
+  const pool = packageId ? packageWords(packageId) : userWords(u.id);
+  if (pool.length < 4) { toast("برای آزمون حداقل ۴ لغت لازم است؛ اول چند لغت به پکیج‌ها اضافه کن."); return; }
+  const all = userWords(u.id);
+  const qs = shuffle(pool).slice(0, Math.min(QUIZ_MAX_QUESTIONS, pool.length)).map(w => {
+    let others = shuffle(all.filter(x => x.id !== w.id && x.english !== w.english && x.persian !== w.persian)).slice(0, 3);
+    if (others.length < 3) others = shuffle(pool.filter(x => x.id !== w.id && x.persian !== w.persian)).slice(0, 3);
+    const options = shuffle([w, ...others]).map(o => o.persian);
+    return { word: w, options, answerIdx: options.indexOf(w.persian) };
+  });
+  quiz = { qs, i: 0, picked: null, correct: 0 };
+  go("quiz");
+}
+function QuizScreen() {
+  if (!quiz) {
+    const u = activeUser();
+    const pkgs = userPackages(u.id);
+    return topbar("آزمون چهارگزینه‌ای", true) +
+      '<div class="card"><div style="font-size:40px; text-align:center">🧠</div>' +
+      "<h2 style='text-align:center'>آزمون چهارگزینه‌ای</h2>" +
+      "<p class='muted' style='text-align:center'>آزمون تمرین است و جعبه‌های لایتنر را تغییر نمی‌دهد؛ فقط سریع‌تر جلو می‌زنی.</p>" +
+      '<button class="btn" onclick="startQuiz(0)">آزمون چهارگزینه‌ای از همهٔ لغت‌ها</button></div>' +
+      '<h2>از یک پکیج</h2>' +
+      (pkgs.length ? pkgs.map(p => {
+        const st = wordStats(packageWords(p.id), nowMs());
+        return '<div class="list-item" onclick="startQuiz(' + p.id + ')"><span style="font-size:22px">📦</span>' +
+          '<div class="grow"><div class="t">' + esc(p.name) + "</div><div class='muted'>" + toFa(st.total) + " لغت</div></div><span>‹</span></div>";
+      }).join("") : '<div class="card empty">پکیجی نداری؛ اول از تب «پکیج‌ها» لغت اضافه کن.</div>') +
+      navbar("home");
+  }
+  const q = quiz;
+  if (q.i >= q.qs.length) return topbar("نتیجه", true) + quizResult() + navbar("home");
+  const item = q.qs[q.i];
+  const answered = q.picked !== null;
+  const opts = item.options.map((fa, idx) => {
+    let cls = "opt";
+    if (answered) {
+      if (idx === item.answerIdx) cls += " ok";
+      else if (idx === q.picked) cls += " no";
+    }
+    return '<button class="' + cls + '" ' + (answered ? "disabled" : "") + ' onclick="quizPick(' + idx + ')">' + esc(fa) + "</button>";
+  }).join("");
+  return topbar("آزمون", false, '<span class="pill">سؤال ' + toFa(q.i + 1) + " از " + toFa(q.qs.length) + "</span>") +
+    '<div class="review-card"><div class="muted">معنی کدام است؟</div><div class="word">' + esc(item.word.english) + "</div>" +
+    (item.word.example ? '<div class="ex">' + esc(item.word.example) + "</div>" : "") + "</div>" + opts +
+    (answered && q.picked !== item.answerIdx ? '<div class="card" style="background:var(--danger-bg); border-color:transparent"><b>✗ غلط</b> — درست این بود: <b>' + esc(item.word.persian) + "</b></div>" : "") +
+    (answered ? '<button class="btn" onclick="quizNext()">' + (q.i + 1 >= q.qs.length ? "دیدن نتیجه" : "سؤال بعدی") + "</button>" : "") +
+    navbar("home");
+}
+function quizPick(idx) {
+  if (!quiz || quiz.i >= quiz.qs.length) return;
+  const q = quiz, item = q.qs[q.i];
+  if (q.picked !== null) return;
+  q.picked = idx;
+  if (idx === item.answerIdx) { q.correct++; haptic(35); cheer(ENCOURAGEMENTS[Math.floor(Math.random() * ENCOURAGEMENTS.length)]); }
+  else haptic(80);
+  render();
+}
+function quizNext() { if (!quiz) return; quiz.i++; quiz.picked = null; if (quiz.i >= quiz.qs.length) quizFinish(); render(); }
+function quizFinish() {
+  const u = activeUser();
+  u.quizzesTaken++;
+  save();
+  checkAndUnlockAchievements(u.id);
+}
+function quizResult() {
+  const q = quiz;
+  const pct = Math.round(100 * q.correct / q.qs.length);
+  const msg = pct === 100 ? "افسانه‌ای!" : pct >= 70 ? "عالی بود!" : pct >= 40 ? "خوب بود" : "با آزمون جلو بزن!";
+  return '<div class="card" style="text-align:center; padding:30px 16px"><div style="font-size:52px">' +
+    (pct >= 70 ? "🏆" : "📈") + "</div><h2>" + msg + "</h2>" +
+    '<div class="big">' + toFa(q.correct) + " از " + toFa(q.qs.length) + " پاسخ درست</div>" +
+    "<div class='muted' style='margin-top:8px'>آزمون تمرین است و جعبه‌های لایتنر را تغییر نمی‌دهد. تا کنون " +
+    toFa(activeUser().quizzesTaken) + " آزمون برگزار کرده‌ای.</div>" +
+    '<button class="btn" style="margin-top:16px" onclick="startQuiz(0)">آزمون جدید</button>' +
+    '<button class="btn sec" style="margin-top:8px" onclick="quiz=null; go(\'home\')">پایان</button></div>';
+}
+
+/* ---------- دردسرسازها ---------- */
+function MistakesScreen() {
+  const u = activeUser();
+  if (!u) return ProfilesScreen();
+  const diff = difficultWords(u.id, 100);
+  return topbar("دردسرسازها", true) +
+    '<div class="muted" style="margin:2px 0 8px">هنوز لغتی غلط جواب نداده‌ای؟ لغت‌هایی که در مرور سخت بودند، این‌جا جمع می‌شوند تا متمرکز تمرینشان کنی.</div>' +
+    (diff.length ? '<div class="card" style="padding:6px 14px">' + diff.slice(0, 20).map(w =>
+      '<div class="word-row"><div class="grow"><div class="en">' + esc(w.english) + "</div>" +
+      '<div class="muted">' + esc(w.persian) + "</div></div>" +
+      '<span class="pill warn">✗ ' + toFa(w.wrongCount) + " غلط</span></div>").join("") + "</div>" +
+      '<button class="btn" style="margin-top:12px" onclick="startReview(-2,[],false)">شروع مرور متمرکز این لغت‌ها</button>' +
+      '<div class="muted tiny" style="margin-top:6px">مرور متمرکز شب امتحان: ۲۰ لغتِ سخت به‌ترتیب بیشترین خطا.</div>'
+      : '<div class="card"><div class="empty"><div class="em">✅</div>' +
+        "<div style='font-weight:700'>هنوز لغتی غلط جواب نداده‌ای.</div>" +
+        "<div class='muted'>لغت‌هایی که در مرور سخت بودند، این‌جا جمع می‌شوند تا متمرکز تمرینشان کنی.</div></div></div>") +
+    navbar("home");
+}
+
+/* ---------- نشان‌ها ---------- */
+function AchievementsScreen() {
+  const u = activeUser();
+  if (!u) return ProfilesScreen();
+  const unlocked = new Map(userAchievements(u.id).map(a => [a.key, a.unlockedAt]));
+  return topbar("نشان‌ها", true) +
+    '<div class="muted" style="margin:2px 0 8px">با مرور، تسلط و آزمون نشان‌ها را باز کن؛ ' +
+    toFa(unlocked.size) + " از " + toFa(ACHIEVEMENTS.length) + " تا باز شده.</div>" +
+    '<div class="grid-ach">' + ACHIEVEMENTS.map(a => {
+      const at = unlocked.get(a.key);
+      return '<div class="ach ' + (at ? "" : "locked") + '"><div class="em">' + (at ? a.emoji : "🔒") + "</div>" +
+        '<div class="tt">' + a.title + "</div><div class='ds'>" + a.desc + "</div>" +
+        (at ? "<div class='pill' style='margin-top:6px'>" + faDate(at) + "</div>" : "") + "</div>";
+    }).join("") + "</div>" + navbar("home");
+}
+
+/* ---------- جدول رقابت ---------- */
+function LeaderboardScreen() {
+  const users = db.users.slice().sort((a, b) => b.points - a.points);
+  const medals = ["🥇", "🥈", "🥉"];
+  const anyPoints = users.some(u => u.points > 0);
+  return topbar("جدول رقابت", false) +
+    '<div class="muted" style="margin:2px 0 8px">امتیازها: ۱۰ امتیاز برای هر پاسخ درست مرور، ۳ امتیاز برای هر پاسخ غلط. هر کاربر دنیای خودش را دارد؛ ببین کی بیشتر یاد گرفته!</div>' +
+    (!anyPoints ? '<div class="card"><div class="empty"><div class="em">🏁</div>' +
+      "<div style='font-weight:700'>هنوز امتیازی ثبت نشده. با مرور لغت‌ها امتیاز جمع کن!</div></div></div>" : "") +
+    '<div class="card">' + users.map((u, i) => {
+      const st = wordStats(userWords(u.id), nowMs());
+      const on = u.id === db.activeUserId;
+      return '<div class="rank-row" style="' + (on ? "background:var(--green-light); border-radius:12px; margin:0 -8px; padding-inline:8px" : "") + '">' +
+        '<div class="medal">' + (i < 3 ? medals[i] : toFa(i + 1)) + "</div>" +
+        '<div class="grow"><div class="t">' + esc(u.name) + (on ? ' <span class="pill">فعال</span>' : "") + "</div>" +
+        '<div class="muted">سطح ' + toFa(levelOf(u.points)) + " · " + LEVEL_TITLES[levelOf(u.points) - 1] +
+        " · " + toFa(st.total) + " لغت · " + toFa(st.learned) + " مسلط · 🔥 رکورد " + toFa(u.bestStreak) + " روز</div></div>" +
+        '<div class="big" style="font-size:1.3em">' + toFa(u.points) + "</div></div>";
+    }).join("") + "</div>" + navbar("leaderboard");
+}
+
+/* ---------- تنظیمات ---------- */
+function SettingsScreen() {
+  const s = db.settings;
+  return topbar("تنظیمات", true) +
+    '<div class="card"><b>ظاهر برنامه</b>' +
+    '<div class="seg" style="margin-top:8px">' +
+    [["light", "روشن"], ["dark", "تیره"], ["system", "مطابق دستگاه"]].map(x =>
+      '<button class="' + (s.theme === x[0] ? "on" : "") + '" onclick="setTheme(\'' + x[0] + '\')">' + x[1] + "</button>").join("") +
+    '</div><div class="muted tiny" style="margin-top:6px">حالت تیره برای مطالعه در شب راحت‌تر است؛ انتخابت فوراً اعمال می‌شود.</div></div>' +
+    '<div class="card"><div class="row between"><div class="grow"><b>حالت مرور معکوس (تایپی)</b>' +
+    '<div class="muted tiny">به‌جای نمایش لغت انگلیسی، معنی فارسی نشان داده می‌شود و تو انگلیسی را تایپ می‌کنی؛ خطای تایپی کوچک بخشیده می‌شود.</div></div>' +
+    '<label class="switch"><input type="checkbox" ' + (s.typingMode ? "checked" : "") + ' onchange="setSetting(\'typingMode\',this.checked)"><span class="sl"></span></label></div>' +
+    '<div class="row between" style="margin-top:14px"><div class="grow"><b>ترتیب رندوم لغت‌ها</b>' +
+    '<div class="muted tiny">لغت‌های هر جلسهٔ مرور بُر زده می‌شوند.</div></div>' +
+    '<label class="switch"><input type="checkbox" ' + (s.randomOrder ? "checked" : "") + ' onchange="setSetting(\'randomOrder\',this.checked)"><span class="sl"></span></label></div>' +
+    '<div class="row between" style="margin-top:14px"><div class="grow"><b>تلفظ خودکار لغت انگلیسی</b>' +
+    '<div class="muted tiny">هر کارت مرور به‌صورت خودکار با صدای انگلیسی خوانده می‌شود.</div></div>' +
+    '<label class="switch"><input type="checkbox" ' + (s.ttsAuto ? "checked" : "") + ' onchange="setSetting(\'ttsAuto\',this.checked)"><span class="sl"></span></label></div></div>' +
+    '<div class="card"><b>هدف روزانه</b>' +
+    '<div class="muted tiny" style="margin-top:4px">تعداد لغت‌هایی که هر روز برای مرور هدف می‌گیری؛ پیشرفت در صفحهٔ خانه نشان داده می‌شود.</div>' +
+    '<div class="row" style="margin-top:8px"><input type="number" id="goalIn" min="5" max="500">' +
+    '<button class="btn sm" onclick="saveGoal()">ذخیره</button></div></div>' +
+    '<div class="card"><div class="row between"><div class="grow"><b>یادآور روزانه</b>' +
+    '<div class="muted tiny">روزی یک بار رأس ساعت مقابل یادت می‌آورد. (برای دریافت یادآور باید اجازهٔ نوتیفیکیشن بدهی)</div></div>' +
+    '<label class="switch"><input type="checkbox" ' + (s.reminderOn ? "checked" : "") + ' onchange="toggleReminder(this.checked)"><span class="sl"></span></label></div>' +
+    '<div class="row" style="margin-top:10px"><input type="time" id="remTime" value="' + s.reminderHour + '" onchange="setSetting(\'reminderHour\',this.value)">' +
+    '<button class="btn sm sec" onclick="sendTestNotification()">ارسال نوتیفیکیشن آزمایشی</button></div>' +
+    '<div class="muted tiny" style="margin-top:6px">برای تغییر ساعت، اول یادآور را روشن کن. یادآور فقط وقتی برنامه باز یا نصب‌شده در پس‌زمینه است کار می‌کند.</div></div>' +
+    '<div class="card"><b>پشتیبان‌گیری و انتقال</b>' +
+    '<div class="muted tiny" style="margin-top:4px">کل داده‌ها (همهٔ کاربران، پکیج‌ها، جعبه‌ها و پیشرفت) در یک فایل ذخیره می‌شود؛ برای تعویض گوشی یا نگه‌داری از زنجیرهٔ مرور.</div>' +
+    '<div class="row" style="margin-top:10px; gap:8px">' +
+    '<button class="btn sec grow" onclick="exportBackup()">خروجی (پشتیبان)</button>' +
+    '<button class="btn sec grow" onclick="document.getElementById(\'bkFile\').click()">بازگردانی</button></div>' +
+    '<input type="file" id="bkFile" accept=".json,application/json" style="display:none" onchange="importBackup(this)"></div>' +
+    '<div class="card" style="text-align:center"><div style="font-size:30px">📦</div>' +
+    "<b>" + APP_NAME + "</b><div class='muted tiny'>نسخهٔ وب ۱٫۲٫۱ · ساختهٔ " + CREATOR + "</div>" +
+    '<div class="muted tiny">' + BOX_INTERVAL_DAYS.map(d => toFa(d)).join(" / ") + " روز</div></div>" +
+    navbar("home");
+}
+function setTheme(t) { db.settings.theme = t; save(); render(); }
+function setSetting(k, v) { db.settings[k] = v; save(); }
+function saveGoal() {
+  const u = activeUser();
+  if (!u) return;
+  const val = Math.max(5, Math.min(500, parseInt(document.getElementById("goalIn").value, 10) || 20));
+  u.dailyGoal = val; save();
+  toast("هدف روزانه روی " + toFa(val) + " لغت در روز تنظیم شد.");
+  render();
+}
+AFTER_RENDER.settings = () => {
+  const gi = document.getElementById("goalIn");
+  if (gi) gi.value = (db.users.find(u => u.id === db.activeUserId) || {}).dailyGoal ?? 20;
+};
+
+/* ---------- یادآور و نوتیفیکیشن ---------- */
+function toggleReminder(on) {
+  db.settings.reminderOn = on; save();
+  if (on && window.Notification && Notification.permission !== "granted") {
+    Notification.requestPermission().then(p => {
+      if (p !== "granted") { db.settings.reminderOn = false; save(); toast("برای دریافت یادآور باید اجازهٔ نوتیفیکیشن را در مرورگر بدهی."); render(); }
+      else toast("یادآور روزانه برای ساعت " + db.settings.reminderHour + " تنظیم شد.");
+    });
+  } else if (on) toast("یادآور روزانه تنظیم شد.");
+}
+function sendTestNotification() {
+  if (!window.Notification) { toast("مرورگر تو نوتیفیکیشن را پشتیبانی نمی‌کند."); return; }
+  const show = () => {
+    const body = "این یک نوتیفیکیشن آزمایشی بود؛ یادآور جعبه لایتنر فعال است.";
+    if (navigator.serviceWorker && navigator.serviceWorker.ready) {
+      navigator.serviceWorker.ready.then(reg => reg.showNotification(APP_NAME, { body, icon: "icons/icon-192.png", lang: "fa", dir: "rtl" }))
+        .catch(() => new Notification(APP_NAME, { body, lang: "fa", dir: "rtl" }));
+    } else new Notification(APP_NAME, { body, lang: "fa", dir: "rtl" });
+  };
+  if (Notification.permission === "granted") show();
+  else Notification.requestPermission().then(p => { if (p === "granted") show(); else toast("اجازهٔ نوتیفیکیشن داده نشد."); });
+}
+function checkReminder() {
+  const s = db.settings;
+  if (!s.reminderOn || !window.Notification || Notification.permission !== "granted") return;
+  const now = new Date();
+  const cur = String(now.getHours()).padStart(2, "0") + ":" + String(now.getMinutes()).padStart(2, "0");
+  const today = todayInt();
+  if (s.lastReminderDay === today) return;
+  if (cur >= s.reminderHour) {
+    s.lastReminderDay = today; save();
+    const body = userWords(db.activeUserId || 0).filter(w => w.nextReviewAt <= nowMs()).length
+      ? "لغت‌های آمادهٔ مرور منتظرت هستند." : "اینجا خبر وقت مرور لغت‌ها را به تو می‌دهیم.";
+    if (navigator.serviceWorker && navigator.serviceWorker.ready) {
+      navigator.serviceWorker.ready.then(reg => reg.showNotification("وقت مرور لغات! ⏰", { body, icon: "icons/icon-192.png", lang: "fa", dir: "rtl" }));
+    } else new Notification("وقت مرور لغات! ⏰", { body, lang: "fa", dir: "rtl" });
+  }
+}
+
+/* ---------- پشتیبان‌گیری ---------- */
+function exportBackup() {
+  const blob = new Blob([JSON.stringify(db, null, 1)], { type: "application/json" });
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = "leitner-backup-" + todayInt() + ".json";
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(a.href), 3000);
+  toast("پشتیبان کامل ذخیره شد");
+}
+function importBackup(input) {
+  const file = input.files && input.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = () => {
+    let data;
+    try { data = JSON.parse(reader.result); } catch (e) { toast("بازگردانی ناموفق بود: فایل پشتیبان معتبر نیست."); return; }
+    if (!data || !Array.isArray(data.users)) { toast("بازگردانی ناموفق بود: فایل پشتیبان معتبر نیست."); return; }
+    db = Object.assign(defaultDb(), data);
+    db.settings = Object.assign(defaultDb().settings, db.settings || {});
+    if (!db.users.some(u => u.id === db.activeUserId)) db.activeUserId = db.users.length ? db.users[0].id : null;
+    save();
+    toast("بازگردانی انجام شد؛ کاربران، پکیج‌ها و جعبه‌ها بازسازی شدند.");
+    applyTheme();
+    go(db.activeUserId ? "home" : "profiles");
+  };
+  reader.readAsText(file, "utf-8");
+  input.value = "";
+}
+
+/* ---------- شروع برنامه ---------- */
+loadDb();
+applyTheme();
+if (window.matchMedia) {
+  try { window.matchMedia("(prefers-color-scheme: dark)").addEventListener("change", () => { if (db.settings.theme === "system") applyTheme(); }); } catch (e) {}
+}
+setInterval(checkReminder, 60000);
+render();
+setTimeout(() => { const sp = document.getElementById("splash"); if (sp) sp.classList.add("hide"); }, 900);
+if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost" || location.hostname === "127.0.0.1")) {
+  navigator.serviceWorker.register("sw.js").catch(() => {});
+}
+</script>
+</body>
+</html>
